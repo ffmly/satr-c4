@@ -1,12 +1,10 @@
 # Satr | BankTech C4
 
-[Install Satr Guard](https://satr-c4-ffmly.vercel.app/guard.html) · [Extension and desktop guide](https://github.com/ffmly/satr-c4/tree/main/guard)
-
-Satr Guard adds two optional offline clients. The Windows app checks clipboard text while running and asks before replacing it. The Chrome and Edge extension pauses supported chat attachments for consent and local review. Both use the same detection engine. Use fictional data only. See the guide for limitations.
-
 **Protecting banking documents before AI use**
 
 [Open Satr](https://satr-c4-ffmly.vercel.app/) · [Animated presentation](https://satr-c4-ffmly.vercel.app/pitch.html) · [Watch the MP4](https://satr-c4-ffmly.vercel.app/Satr.mp4) · [PDF slides](https://satr-c4-ffmly.vercel.app/Satr-Pitch.pdf) · [Offline ZIP](https://satr-c4-ffmly.vercel.app/Satr-C4.zip)
+
+**Continuing the project?** Read [HANDOFF.md](HANDOFF.md) for a ready-to-use AI prompt, tested behavior, open issues and release instructions. Start from the [full source](https://github.com/ffmly/satr-c4/archive/refs/heads/main.zip) for development. The offline ZIP is for demonstrations.
 
 A customer reports a delayed transfer. A support agent wants help drafting a reply. The amount and date help describe the delay, but the customer's name, email and bank details can travel with them in a single paste.
 
@@ -16,7 +14,7 @@ Satr is a browser-based prototype for **BankTech AI & Deep Tech Hackathon 2026, 
 
 ![Satr comparing a fictional French transfer request with its protected version](docs/workspace.png)
 
-[Quick start](#quick-start) · [Detection](#how-detection-works) · [Results](#evaluation) · [Security](#secure-handoff) · [Quality](#quality-checks) · [Development](#development) · [Demo](#presenting-satr)
+[Quick start](#quick-start) · [Satr Guard](#satr-guard) · [Detection](#how-detection-works) · [Results](#evaluation) · [Security](#secure-handoff) · [Quality](#quality-checks) · [Development](#development) · [Demo](#presenting-satr)
 
 ## Quick start
 
@@ -42,6 +40,22 @@ Open the [live workspace](https://satr-c4-ffmly.vercel.app/) in a current browse
 - **TXT** accepts UTF-8 files up to 48 KB, subject to the same text limit.
 - **DOCX** accepts files up to 5 MB with up to 2 MB of main body XML. The importer reads the Word document part locally, checks its size and CRC, and flattens paragraphs and table cells. Headers, footers, formatting, embedded files and images are omitted. Complex layouts and tracked changes may produce incomplete or unexpected text.
 - PDF, scanned documents and OCR are outside this version. Export produces text rather than a reconstructed Word file.
+
+## Satr Guard
+
+[Install both clients](https://satr-c4-ffmly.vercel.app/guard.html) · [Release and checksums](https://github.com/ffmly/satr-c4/releases/tag/guard-v1.0.0) · [Installation guide in English and Arabic](https://github.com/ffmly/satr-c4/blob/main/guard/README.md)
+
+After installation, both clients use the shared detector locally even when the website is unavailable.
+
+| Where | What happens | What needs approval |
+| --- | --- | --- |
+| Windows desktop | Checks clipboard text about every 600 ms while open or minimized | Review the masked text, then approve replacement. Dismiss keeps the original. Monitoring continues either way. Close to quit. |
+| Chrome or Edge, detected paste | Pauses the paste and shows an editable preview | Paste the reviewed version, save TXT or cancel. |
+| Supported chat file input | Pauses one TXT or DOCX selection | First allow local scanning. Then review and approve attaching a separate TXT file. Cancel at either stage. |
+
+The extension targets Claude, ChatGPT, Gemini, Copilot, DeepSeek and Perplexity. The desktop app cannot block uploads in other apps. Custom controls may bypass browser interception. For stronger separation, use the desktop editor to prepare a TXT before opening the chat. Use fictional examples only.
+
+**Validation status.** Clipboard approval and dismissal were tested on Linux with Electron. The unsigned Windows x64 package still needs a native test. Chrome for Testing passed simulated chat checks. Live chat sites and Edge need separate verification.
 
 ## How detection works
 
@@ -160,6 +174,8 @@ Open [localhost:3000](http://localhost:3000/). Use HTTPS or localhost for Web Cr
 | [src/review.js](src/review.js) | Undo history, field comparison and JSON export |
 | [src/vault.html](src/vault.html), [src/vault.css](src/vault.css), [src/vault.js](src/vault.js) | Encryption, chain verification, idle reset and quality checks |
 | [build.py](build.py), [vercel.json](vercel.json) | Static packaging, script hashes, deployment directory and security headers |
+| [guard/](https://github.com/ffmly/satr-c4/tree/main/guard) | Shared client UI, desktop, extension, tests and packaging |
+| [tools/render_pitch.py](https://github.com/ffmly/satr-c4/blob/main/tools/render_pitch.py) | Renders the browser pitch as PDF and MP4 |
 | [public/](public/) | Deployable app, demo document, download page, ZIP and presentation assets |
 | [verify.js](verify.js), [smoke.py](smoke.py), [security_test.py](security_test.py) | Node regression checks and Chromium workflows |
 
@@ -192,15 +208,17 @@ The smoke suite covers sample exports, corrections, mobile width, malformed and 
 
 Vercel serves `public/` from the connected GitHub repository. Pushes to `main` trigger production deployment. Run the build locally and commit generated changes with the sources. The build refreshes the ZIP, embedded download and CSP hashes. README changes affect all three because the ZIP includes this guide. Check the live workspace, pitch and downloaded ZIP after deployment.
 
-The interactive presentation lives in `public/pitch.html`. The PDF and MP4 are separate exports. Regenerate them separately when slide content changes. The ZIP includes the animated HTML and PDF. The MP4 is available separately to keep the offline bundle small.
+Run `python3 guard/build.py` to rebuild the extension ZIP and local desktop files after detector changes. The Windows ZIP is produced separately by a versioned Guard release. See HANDOFF.md for client testing and publication steps.
+
+The interactive presentation lives in `public/pitch.html`. The PDF and MP4 are separate exports. After editing slides, run `python3 build.py`, `python3 tools/render_pitch.py`, then `python3 build.py` again. Rendering requires Chromium, Python Playwright and FFmpeg. The ZIP includes the animated HTML and PDF. The MP4 is available separately to keep the offline bundle small.
 
 ## Presenting Satr
 
-**Speaker 1, slides 1–7.** Open the fictional transfer dispute. Explain why a support agent needs the amount but can omit the name. Compare Balanced and Strict. In Benchmark, open the missed French name and manually mask it.
+**Speaker 1, slides 1–9.** Open the fictional transfer dispute. Explain why a support agent needs the amount but can omit the name. Compare Balanced and Strict. In Benchmark, open the missed French name and manually mask it. Show the difference between a clipboard alert and a two-stage attachment review.
 
-**Speaker 2, slides 8–15.** Explain the two missed names and the 36-point utility test. Open Security, run the six checks, and demonstrate an incorrect trusted hash. Finish with the limits of the local chain and the need for an independent bilingual evaluation.
+**Speaker 2, slides 10–17.** Explain the two missed names and the 36-point utility test. Open Security, run the six checks, and demonstrate an incorrect trusted hash. Finish with the limits of the local chain and the need for an independent bilingual evaluation.
 
-The [interactive pitch](https://satr-c4-ffmly.vercel.app/pitch.html) advances automatically unless reduced motion is enabled. Select **Play animations** to opt in. Use **Pause**, **Replay slide**, arrows or swipes to control the pace. Press **F** for full screen and **N** for notes. Notes appear on the projected screen. The [silent 2:43 video](https://satr-c4-ffmly.vercel.app/Satr.mp4) shows the animation independently of browser settings. The PDF is static.
+The [interactive pitch](https://satr-c4-ffmly.vercel.app/pitch.html) advances automatically unless reduced motion is enabled. Select **Play animations** to opt in. Use **Pause**, **Replay slide**, arrows or swipes to control the pace. Press **F** for full screen and **N** for notes. Notes appear on the projected screen. The [silent 3:07 video](https://satr-c4-ffmly.vercel.app/Satr.mp4) shows the animation independently of browser settings. The PDF is static.
 
 ## Before a bank pilot
 

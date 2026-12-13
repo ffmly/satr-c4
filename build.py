@@ -15,7 +15,7 @@ hashes=[digest]
 for name in ['pitch','download']:
  if name=='download':
   with ZipFile('public/Satr-C4.zip','w',ZIP_DEFLATED) as z:
-   for f in ['public/Satr.html','public/pitch.html','public/Satr-Pitch.pdf','public/sample.docx','README.md','docs/workspace.png','verify.js','fixtures.json']:z.write(f,f if f.startswith('docs/') else Path(f).name)
+   for f in ['public/Satr.html','public/pitch.html','public/Satr-Pitch.pdf','public/sample.docx','README.md','HANDOFF.md','docs/workspace.png','verify.js','fixtures.json']:z.write(f,f if f.startswith('docs/') else Path(f).name)
   p=Path('public/download.html')
   p.write_text(re.sub(r'atob\("[^"]+"\)','atob("'+base64.b64encode(Path('public/Satr-C4.zip').read_bytes()).decode()+'")',p.read_text()))
  p=Path('public/'+name+'.html')
