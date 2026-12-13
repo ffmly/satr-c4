@@ -14,7 +14,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'none'; script-src 'sha256-esiu3OnZ5ESugS0vxri9Vsp9wUZYVMDp3S/AoQez1+k=' 'sha256-Tjcz4sCzBudxelxTprW9ByMATck364bC2MsdFxwdY5Q=' 'sha256-ve327HFhKLYiCi7Ms4iBAVUmNtRBtiY0JUppHngZb6w='; style-src 'unsafe-inline'; img-src data:; media-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'"
+          "value": "default-src 'none'; script-src 'sha256-esiu3OnZ5ESugS0vxri9Vsp9wUZYVMDp3S/AoQez1+k=' 'sha256-Tjcz4sCzBudxelxTprW9ByMATck364bC2MsdFxwdY5Q=' 'sha256-5bzV7d4of0+xaaD/32Wllc75G7qKXFPSjIzJ3D7lA+E='; style-src 'unsafe-inline'; img-src data:; media-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'"
         },
         {
           "key": "Referrer-Policy",
