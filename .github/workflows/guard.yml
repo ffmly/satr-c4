@@ -1,0 +1,28 @@
+name: Package Satr Guard
+on:
+  workflow_dispatch:
+  push:
+    tags: ['guard-v*']
+permissions:
+  contents: read
+jobs:
+  release:
+    if: startsWith(github.ref, 'refs/tags/guard-v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build portable Windows and extension archives
+        run: |
+          curl -fsSL --retry 3 https://github.com/electron/electron/releases/download/v45.7.0/electron-v45.7.0-win32-x64.zip -o runtime.zip
+          python3 guard/package_windows.py runtime.zip
+          cp public/Satr-Guard-Extension.zip .
+          sha256sum Satr-Guard-*.zip > SHA256SUMS.txt
+      - name: Publish tagged builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "Satr Guard • $GITHUB_REF_NAME" --notes 'Unsigned Windows x64 prototype. For fictional data only. Read the [installation guide](https://github.com/ffmly/satr-c4/blob/main/guard/README.md) for usage and limitations.' Satr-Guard-*.zip SHA256SUMS.txt
