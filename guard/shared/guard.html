@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Satr Guard</title><link rel="stylesheet" href="guard.css"></head>
+<body>
+<header><div><svg viewBox="0 0 36 38"><path stroke-width="4" d="M30 13V8L18 3 5 8v11q0 10 13 16l5-3M6 23l15-9M13 26l17-10v4q0 5-4 9"/></svg>Satr Guard</div><span>● &nbsp; Local only</span></header>
+<main>
+<section id="banner"><strong id="status">Chat protection active</strong><p id="scope">Paste and attachment checks on Claude, ChatGPT, Gemini, Copilot, DeepSeek and Perplexity. Reload existing tabs after installing.</p></section>
+<div id="notice" hidden><b id="warn"></b><p id="reason"></p><button id="inspect">Review · مراجعة</button> <button id="dismiss">Dismiss · تجاهل</button></div>
+<div class="row"><label for="text" id="title">Review text</label><button id="clear">Clear</button></div>
+<textarea id="text" dir="auto" autocomplete="off" spellcheck="false" placeholder="Paste text here or choose a Word or text file…"></textarea>
+<div id="counts" role="status">Use fictional data only · بيانات تجريبية فقط</div>
+<div class="actions"><button id="scan">Mask text · إخفاء</button><button id="pick">Open TXT / DOCX</button><input type="file" hidden id="file" accept=".docx,.txt"></div>
+<div class="actions" id="output" hidden><button id="apply">Copy reviewed text</button><button id="save">Save TXT</button></div>
+<p id="msg" role="status"></p>
+<footer>Review before sharing. Names may be missed. Word files are converted to plain body text. No document history is saved by Satr.</footer>
+</main>
+<script src="engine.js"></script><script src="word.js"></script><script src="common.js"></script><script src="window.js"></script>
+</body></html>

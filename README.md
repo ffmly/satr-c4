@@ -1,5 +1,9 @@
 # Satr | BankTech C4
 
+[Install Satr Guard](https://satr-c4-ffmly.vercel.app/guard.html) · [Extension and desktop guide](https://github.com/ffmly/satr-c4/tree/main/guard)
+
+Satr Guard adds two optional offline clients. The Windows app checks clipboard text while running and asks before replacing it. The Chrome and Edge extension pauses supported chat attachments for consent and local review. Both use the same detection engine. Use fictional data only. See the guide for limitations.
+
 **Protecting banking documents before AI use**
 
 [Open Satr](https://satr-c4-ffmly.vercel.app/) · [Animated presentation](https://satr-c4-ffmly.vercel.app/pitch.html) · [Watch the MP4](https://satr-c4-ffmly.vercel.app/Satr.mp4) · [PDF slides](https://satr-c4-ffmly.vercel.app/Satr-Pitch.pdf) · [Offline ZIP](https://satr-c4-ffmly.vercel.app/Satr-C4.zip)
