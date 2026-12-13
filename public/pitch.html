@@ -95,11 +95,11 @@ aside{display:none}#notes{position:absolute;z-index:6;bottom:7cqw;left:5cqw;widt
 <div><div class=seal><strong>protected-1.satr · illustration</strong><span id=cipher>Encrypted file illustration</span></div>
 <small>PBKDF2-HMAC-SHA-256 derives the key with 600,000 iterations and a random 128-bit salt. Each seal uses a fresh 96-bit IV.</small></div></div>
 <aside>Use Security to create a .satr file. Agree on a strong passphrase and send it through a separate secure channel. The file includes authenticated ciphertext and a 128-bit authentication tag. Only the encrypted export has this protection. Plain TXT and clipboard copies do not.</aside></section>
-<section><div class=kicker>Integrity · Local blockchain</div><h2>Can the recipient spot a substitution?</h2>
+<section><div class=kicker>Document integrity · Local SHA-256 hash chain</div><h2>Blockchain-inspired verification</h2>
 <div class=chain><div class="block step">01 · First seal<code>00b7…a41c</code></div><div class=link>→</div><div class="block step">02 · Next seal<code>00ae…8d70</code></div><div class=link>→</div><div class="block step">03 · Latest seal<code>001c…f84d</code></div></div>
 <p class=step>Each block links a salted SHA-256 fingerprint to the previous hash. Compare the last hash with a trusted copy sent separately.</p>
 <small>Illustrative hashes. Single browser, lightweight proof of work, no network consensus. Someone with the passphrase can rebuild the chain.</small>
-<aside>Each nonce must produce two leading zero hex digits. This is deliberately inexpensive. The file carries the chain in encrypted form. GCM detects byte changes. The separately trusted hash is what helps identify an older or substituted valid file. It does not prove the sender’s identity or the time.</aside></section>
+<aside>Satr uses a blockchain-inspired design. The SHA-256 hash chain runs locally in your browser, with no public blockchain or external ledger. Each nonce must produce two leading zero hex digits. This is deliberately inexpensive. The file carries the chain in encrypted form. GCM detects byte changes. The separately trusted hash is what helps identify an older or substituted valid file. It does not prove the sender’s identity or the time.</aside></section>
 <section class=paper><div class=kicker>Security demonstration</div><h2>What makes Satr refuse a file?</h2>
 <div class=list>
 <div class="line step"><b>Original file</b><span>Right passphrase and trusted hash</span><strong style="color:#087761">Opened</strong></div>
