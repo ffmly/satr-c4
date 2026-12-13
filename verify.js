@@ -25,7 +25,7 @@ for(let epoch=0;epoch<32;epoch++)for(let [f,y] of train){let d=.09*(y-prob(f));f
 function luhn(s){return [...s].reverse().reduce((v,c,i)=>v+(i%2?+c*2-(c>4?9:0):+c),0)%10===0}
 function scan(raw,mode='balanced',manual=[],kept=new Set()){
  let s=digits(raw),hits=[],add=(a,b,t,why)=>{if(!hits.some(h=>a<h.b&&b>h.a))hits.push({a,b,t,why})}
- for(let h of manual)add(h.a,h.b,'MANUAL','Selected by reviewer')
+
  function rule(re,t,why='Pattern',group=0){for(let m of s.matchAll(re)){let v=m[group].trim(),a=m.index+m[0].lastIndexOf(v);add(a,a+v.length,t,why)}}
  rule(/[\p{L}\d._%+-]+@[\p{L}\d.-]+\.[a-z]{2,}/giu,'EMAIL')
  rule(/(?:adresse|domicilié[e]? à|العنوان|عنوان)\s*[:：-]?[ \t]*([^\n;؛!؟.]{4,100})/giu,'ADDRESS','Address label',1)
@@ -52,6 +52,14 @@ function scan(raw,mode='balanced',manual=[],kept=new Set()){
  }
  if(mode==='strict')rule(/\d+(?:[., /-]\d+)*/g,'NUMBER','All numbers')
  hits=hits.filter(h=>!kept.has(h.a+':'+h.b))
+ for(let h of manual){
+  let a=h.a,b=h.b
+  hits=hits.filter(x=>{
+   if(a>=x.b||b<=x.a)return true
+   a=Math.min(a,x.a);b=Math.max(b,x.b);return false
+  })
+  add(a,b,'MANUAL','Selected by reviewer')
+ }
  let ids=new Map(),counts={},out='',pos=0
  for(let h of hits.sort((a,b)=>a.a-b.a)){
  let v=s.slice(h.a,h.b).toLowerCase().replace(/\s+/g,' ')

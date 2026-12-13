@@ -1,4 +1,20 @@
 # Satr | BankTech C4
+## Version 2.0 • Secure handoff and pitch
+
+[Animated presentation](https://satr-c4-ffmly.vercel.app/pitch.html) · [PDF backup](https://satr-c4-ffmly.vercel.app/Satr-Pitch.pdf) · [ISO/IEC 25010:2023 product quality model](https://www.iso.org/standard/78176.html)
+
+Open pitch.html locally after extracting the ZIP. Use arrows, swipe or Play. F toggles full screen. N shows speaker notes on the same screen so turn notes off before projecting. The deck includes an illustrative ciphertext animation. The Security tab executes real cryptographic checks.
+
+### Demo for two speakers
+
+Speaker 1 presents slides 1–7. Load sample.docx in Workspace. Compare the amount under Balanced and Strict. In Benchmark open the missed French name, select it, then mask the selection. Speaker 2 presents slides 8–15. Switch back to Balanced. Open Security and run the six checks. Review a fictional example, tick the confirmation, enter a long throwaway passphrase twice and encrypt. Save the block hash separately. Open the downloaded .satr file with the passphrase and trusted hash. Change one digit of the hash, re-enter the passphrase and verify again. The previous output disappears and verification fails.
+
+### Security and limitations
+
+- Web Crypto uses PBKDF2-HMAC-SHA-256 with 600,000 iterations and a fresh 16-byte random salt, then AES-256-GCM with a random 12-byte IV, 128-bit tag and SATR2 additional data. The package contains only the protected text and chain inside the ciphertext. Use a unique high-entropy passphrase and share it separately. Anyone with the file can try offline guesses. No recovery service exists.
+- Each session holds up to 128 blocks. The block digest covers version, index, prior hash, random salt, salted SHA-256 text commitment and nonce. Two leading zero hex digits are required. This intentionally cheap local proof of work illustrates hash linking. A key holder can rewrite the history. Compare the final hash through an independently trusted channel. No distributed consensus, sender authentication or trustworthy date is claimed. Older block commitments may permit guessing low-entropy text by someone who has decrypted a later file.
+- The hosted app pins inline scripts, blocks network connections from page scripts and denies framing. It strips selected invisible formatting controls before processing custom text. It checks DOCX size and CRC and never follows external document relationships. Original inputs are held in memory. Browser idle reset is best effort. Plain exports, clipboard, screen captures, browser extensions and compromised devices are outside this boundary. Downloaded TXT remains plain text. The app is for fictional data only.
+- Quality checks use selected characteristics from ISO/IEC 25010:2023. The six criteria are project-defined, with no claim of ISO certification, formal compliance, independent evaluation or regulatory approval. Functional suitability checks token consistency and extraction. Reliability checks malformed input. Interaction capability checks reversibility. Security checks authenticated decryption and hash links. Run node verify.js, python3 smoke.py and python3 security_test.py. Browser tests require Chromium and Python Playwright.
 ## Version 1.1
 
 [Live workspace](https://satr-c4-ffmly.vercel.app/) · [Download the complete offline demo](https://satr-c4-ffmly.vercel.app/Satr-C4.zip)

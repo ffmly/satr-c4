@@ -27,7 +27,7 @@ function updateReview(counts){
  $('notice').textContent=kept.size?kept.size+' detected span(s) left visible by reviewer. Check before sharing.':''
  $('notice').hidden=!kept.size
  $('report').onclick=()=>{
-  let report={version:'Satr C4 1.1',mode:$('mode').value,maskedByType:counts,distinctTokens:result.unique,keptByReviewer:kept.size,operation:states[0],amount:states[1]}
+  let report={version:'Satr C4 2.0',mode:$('mode').value,maskedByType:counts,distinctTokens:result.unique,keptByReviewer:kept.size,operation:states[0],amount:states[1]}
   download(JSON.stringify(report,null,2),'satr-review.json')
  }
 }

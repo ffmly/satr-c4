@@ -37,7 +37,7 @@ function render(){
  $('items').querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{
   let h=hits[i]
   snapshot()
-  if(h.t==='MANUAL')manual=manual.filter(m=>position(m)!==position(h))
+  if(h.t==='MANUAL')manual=manual.filter(m=>m.a>=h.b||m.b<=h.a)
   else kept.add(position(h))
   render()
  })
@@ -58,7 +58,7 @@ $('drop').ondragover=e=>e.preventDefault()
 $('drop').ondrop=e=>{e.preventDefault();importText(e.dataTransfer.files[0])}
 $('undo').onclick=()=>{let state=historyStack.pop();manual=state.manual;kept=state.kept;render()}
 $('restore').onclick=()=>{snapshot();manual=[];kept.clear();render()}
-$('form').onsubmit=e=>{e.preventDefault();if(!input.value.trim()||input.value.length>12000)return alert('Enter 1–12,000 characters.');sample.value='custom';loadDoc(input.value);dialog.close()}
+$('form').onsubmit=e=>{e.preventDefault();if(!input.value.trim()||input.value.length>12000)return alert('Enter 1–12,000 characters.');sample.value='custom';loadDoc(input.value.replace(/[\u200B\u202A-\u202E\u2066-\u2069\uFEFF]/g,''));dialog.close()}
 $('mask').onmousedown=e=>e.preventDefault()
 $('mask').onclick=()=>{
  let sel=getSelection(),v=sel.toString().trim()
@@ -82,6 +82,6 @@ function evaluate(){
  $('run').onclick=()=>{evaluate();$('run').textContent='Completed ✓'}
  b.errors.forEach(([,s],j)=>$('case'+j).onclick=()=>{sample.value='custom';$('mode').value='balanced';loadDoc(s);page(false)})
 }
-function page(ev){$('workspace').hidden=ev;$('benchmark').hidden=!ev;$('ws').classList.toggle('active',!ev);$('ev').classList.toggle('active',ev);if(ev)evaluate();window.scrollTo(0,0)}
+function page(ev){cleanVault();$('vault').hidden=true;$('security').classList.remove('active');$('workspace').hidden=ev;$('benchmark').hidden=!ev;$('ws').classList.toggle('active',!ev);$('ev').classList.toggle('active',ev);if(ev)evaluate();window.scrollTo(0,0)}
 $('ws').onclick=()=>page(false);$('ev').onclick=()=>page(true)
-</script></html>
+

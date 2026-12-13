@@ -29,6 +29,12 @@ async function readWord(file){
     data=new Uint8Array(await new Blob(chunks).arrayBuffer())
    }
    if(data.length!==u32(pos+24))throw Error()
+   let crc=0xffffffff
+   for(let byte of data){
+    crc^=byte
+    for(let bit=0;bit<8;bit++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)
+   }
+   if((~crc>>>0)!==u32(pos+16))throw Error()
    const xml=decode(data)
    if(/<!DOCTYPE|<!ENTITY/i.test(xml))throw Error()
    const doc=new DOMParser().parseFromString(xml,'application/xml')

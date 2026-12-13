@@ -1,0 +1,25 @@
+<section id=vault hidden>
+<div class="intro row"><div><h1>Secure handoff</h1><p>Encrypt a reviewed document or verify a file you received. Everything runs on this device.</p></div><button id=back>Back to workspace</button></div>
+<div class=grid>
+<article class=panel><h3 data-i=lock>Seal protected text</h3>
+<p id=preview dir=auto></p><label><input type=checkbox id=reviewed> I checked this text for missed personal data.</label>
+<label>New passphrase<input type=password autocomplete=new-password id=keyA placeholder="At least 14 characters"></label>
+<label>Repeat passphrase<input type=password autocomplete=new-password id=keyB></label>
+<button class=primary id=seal data-i=down>Encrypt & download</button><p role=status id=sealStatus></p>
+<p class=note>Use a unique passphrase and share it separately. There is no password recovery. Plain TXT exports remain unencrypted.</p>
+</article>
+<article class=panel><h3 data-i=shield>Verify & open</h3>
+<label>Encrypted Satr file<input type=file accept=".satr" id=packet></label>
+<label>Passphrase<input type=password autocomplete=off id=unlockKey></label>
+<label>Trusted block hash (optional)<input type=text autocomplete=off spellcheck=false id=trusted placeholder="64 hexadecimal characters"></label>
+<button id=verify class=primary>Check integrity & decrypt</button><p role=status id=verifyStatus></p>
+<p class=note>Compare with a hash received through a trusted channel to detect a substituted or older file.</p>
+<p id=opened hidden dir=auto></p><button id=hideText hidden>Clear decrypted text</button>
+</article></div>
+<article class=panel><div class=row><h3 data-i=scan>Local blockchain</h3><span class=pill>Single node · SHA-256</span></div>
+<p id=feedback role=status aria-live=polite>Seal a document to create the first block.</p>
+<div id=blocks></div><div id=receipt hidden><small>Latest block hash · Save separately for verification</small><code id=headHash></code><button class=mini id=saveHead>Save hash</button></div>
+<p class=note>Each seal adds a salted fingerprint of the protected text to this session’s chain. The encrypted file carries the chain up to that block. Verification checks every link and proof of work. A single browser can rebuild the chain. There is no distributed consensus, identity check or independent timestamp.</p></article>
+<article class=panel><h3>Security controls</h3><div class=controls><div><strong>AES-256-GCM</strong><p>Authenticated encryption detects file edits and incorrect keys.</p></div><div><strong>PBKDF2-SHA-256</strong><p>600,000 iterations, fresh random salt and a new 96-bit IV per seal.</p></div><div><strong>10-minute idle reset</strong><p>Inactivity clears the workspace and session chain. Downloads and clipboard stay on your device.</p></div></div></article>
+<article class=panel><div class=row><h3>Quality checks</h3><button id=quality class=primary>Run six checks</button></div><p>Our tests use four characteristics from the ISO/IEC 25010:2023 product quality model. We chose these tests and thresholds. They do not establish ISO certification or compliance.</p><div id=qualityResult role=status class=scroll></div></article>
+</section>

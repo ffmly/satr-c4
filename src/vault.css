@@ -1,0 +1,12 @@
+#vault label{display:block;margin:16px 0;color:#375157;line-height:1.55}
+#vault input:not([type=checkbox]){width:100%;padding:12px;border:1px solid #cddadb;border-radius:8px;display:block;margin-top:5px;font-size:15px}
+#vault h3{margin-bottom:14px}#preview,#opened{background:#f2f7f6;padding:14px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:165px;overflow:auto}
+#feedback{font-weight:600;color:#08644f}#feedback.err{color:#a02a35}
+#blocks{display:flex;align-items:center;overflow:auto;gap:10px;margin:15px 0}
+#blocks div{padding:14px;border-radius:10px;background:#103638;color:#baf0d1;flex:none;line-height:1.8}
+#blocks div+div:before{content:'← ';color:white}
+code{display:block;overflow-wrap:anywhere;margin:10px 0}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+nav a{color:#baf0d1;font-weight:bold;text-decoration:none}
+@media(max-width:720px){nav{height:auto;min-height:64px;flex-wrap:wrap;gap:12px;padding:10px 0}nav button{height:36px}nav button svg,.local{display:none}nav a{font-size:12px}}
+@media(max-width:520px){nav .brand{width:100%;font-size:20px}nav .brand svg{height:24px}nav{gap:8px 14px}}

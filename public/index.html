@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-esiu3OnZ5ESugS0vxri9Vsp9wUZYVMDp3S/AoQez1+k='; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Satr · Document privacy</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#162d31;font:14px Arial,sans-serif}main,nav{width:min(1190px,93%);margin:auto}header{background:#102f33;color:white}nav,.row,.group,button,h3,.pill,.legend{display:flex;align-items:center;gap:10px}nav{height:74px;gap:32px}.brand{font-size:28px;font-weight:bold;letter-spacing:-1.4px;margin-right:24px}svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.brand svg{width:35px;height:38px;color:#adf7ce}button,select{font:600 14px Arial;color:inherit;background:white;border:1px solid #d6dfe1;border-radius:9px;padding:0 15px;height:40px;cursor:pointer;justify-content:center}select{padding:0 9px}button:hover,select:hover{filter:brightness(.95)}nav button{height:100%;background:none;border:0;border-radius:0;color:#b3c6c8;border-bottom:3px solid transparent;padding:3px 2px 0}nav button.active,nav button:hover{color:white;border-color:#a3ebbb}.local{margin-left:auto;color:#baf0d1;font-size:13px}.row{justify-content:space-between;flex-wrap:wrap}.group{flex-wrap:wrap}main{padding:36px 0}.intro{margin-bottom:27px}h1{font-size:clamp(29px,3vw,37px);margin:0 0 8px;letter-spacing:-1.5px}p{color:#566b71;margin:0;line-height:1.6}h3{margin:0;font-size:17px;letter-spacing:-.35px}.primary{background:#087761;border-color:#087761;color:white}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}article,dialog{border:1px solid #dae2e4;background:white;border-radius:16px;min-width:0;box-shadow:0 3px 6px #0b253305;overflow:hidden}.head,footer{padding:15px 21px;border-bottom:1px solid #e3e8ea;min-height:68px}.head h3 svg{width:20px;height:20px}.safe .head{background:#edf9f3;color:#08644f;border-color:#d5ebe1}.safe{border-color:#bcded3}.mini{height:34px;font-size:13px;padding:0 11px;gap:7px}.plain{border:none;background:transparent;color:#52696f}.doc,textarea{padding:21px 24px;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.85 Arial;color:#263c40;height:352px;overflow:auto;display:block;width:100%;border:0;unicode-bidi:plaintext}.doc:lang(ar){font-size:18px}footer{border:0;border-top:1px solid #e3e8ea;min-height:57px;padding:11px 20px;font-size:13px;color:#576b72}.pill{background:#e3f5ec;border-radius:20px;color:#11624e;padding:6px 11px;font-size:12px;font-weight:bold}.panel{margin-top:18px;padding:22px 24px}.legend{flex-wrap:wrap;margin:19px 0 0;gap:12px}.tag,mark{background:var(--bg,#e1ebef);color:var(--ink,#324961);padding:3px 4px;border-radius:5px}.PERSON{--bg:#eee6ff;--ink:#6335a5}.PHONE{--bg:#ffedcf;--ink:#8b4a04}.RIB,.ACCOUNT,.CCP{--bg:#def0ff;--ink:#155e9a}.EMAIL,.DOB{--bg:#ffe3eb;--ink:#a82a53}.CARD,.ADDRESS{--bg:#d9f4eb;--ink:#086450}.tag{padding:8px 13px;font-weight:600;font-size:13px;border-radius:7px}.tag b{padding-left:10px;margin-left:10px;border-left:1px solid #0002}.safe mark{font:600 14px monospace;unicode-bidi:isolate;direction:ltr;display:inline-block;line-height:1.25}.note{margin-top:18px;font-size:13px;color:#52676d;line-height:1.6}.note svg{vertical-align:middle;margin-right:6px}dialog{width:min(690px,94%);padding:24px;color:inherit;overflow:auto}dialog::backdrop{background:#0a252a88}textarea{border:1px solid #bcc;margin:18px 0;border-radius:10px;resize:vertical}table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid #e6ebec}th{color:#546b70;background:#f4f7f7}summary{cursor:pointer;font-weight:bold;margin:14px 0}details p{margin:10px 0}strong{color:#173b40}.scroll{overflow:auto}small{font-size:13px;color:#62757a}button:disabled{opacity:.5;cursor:default}[hidden]{display:none!important}
@@ -15,8 +15,21 @@
 #src mark{cursor:pointer}mark.focused{outline:2px solid #00765d;outline-offset:2px}
 #report{white-space:nowrap}#log summary{color:#087761}#items button{white-space:nowrap}
 @media(max-width:760px){#compare{grid-template-columns:1fr}#compare>div{padding:10px}#compare small{width:100%}dialog{padding:15px}}
+#vault label{display:block;margin:16px 0;color:#375157;line-height:1.55}
+#vault input:not([type=checkbox]){width:100%;padding:12px;border:1px solid #cddadb;border-radius:8px;display:block;margin-top:5px;font-size:15px}
+#vault h3{margin-bottom:14px}#preview,#opened{background:#f2f7f6;padding:14px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:165px;overflow:auto}
+#feedback{font-weight:600;color:#08644f}#feedback.err{color:#a02a35}
+#blocks{display:flex;align-items:center;overflow:auto;gap:10px;margin:15px 0}
+#blocks div{padding:14px;border-radius:10px;background:#103638;color:#baf0d1;flex:none;line-height:1.8}
+#blocks div+div:before{content:'← ';color:white}
+code{display:block;overflow-wrap:anywhere;margin:10px 0}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+nav a{color:#baf0d1;font-weight:bold;text-decoration:none}
+@media(max-width:720px){nav{height:auto;min-height:64px;flex-wrap:wrap;gap:12px;padding:10px 0}nav button{height:36px}nav button svg,.local{display:none}nav a{font-size:12px}}
+@media(max-width:520px){nav .brand{width:100%;font-size:20px}nav .brand svg{height:24px}nav{gap:8px 14px}}
+
 </style>
-<header><nav><div class="brand group"><svg viewBox="0 0 36 38"><path stroke-width="4" d="M30 13V8L18 3 5 8v11q0 10 13 16l5-3M6 23l15-9M13 26l17-10v4q0 5-4 9"/></svg>Satr</div><button id=ws class=active data-i=grid>Workspace</button><button id=ev data-i=chart>Benchmark</button><div class="local group" data-i=lock><span>Local processing</span></div></nav></header>
+<header><nav><div class="brand group"><svg viewBox="0 0 36 38"><path stroke-width="4" d="M30 13V8L18 3 5 8v11q0 10 13 16l5-3M6 23l15-9M13 26l17-10v4q0 5-4 9"/></svg>Satr</div><button id=ws class=active data-i=grid>Workspace</button><button id=ev data-i=chart>Benchmark</button><button id=security data-i=shield>Security</button><a href="pitch.html">Pitch ↗</a><div class="local group" data-i=lock><span>Local processing</span></div></nav></header>
 <main>
 <section id=workspace>
 <div class="row intro"><div><h1>Document protection</h1><p>Review fictional banking documents before sharing them with AI.</p></div>
@@ -34,6 +47,32 @@
 <div class=note data-i=info>Use fictional data only. Review both panels before sharing. Names and unlabelled identifiers may be missed. Select missed text on the left to mask it.</div>
 </section>
 <section id=benchmark hidden></section>
+<section id=vault hidden>
+<div class="intro row"><div><h1>Secure handoff</h1><p>Encrypt a reviewed document or verify a file you received. Everything runs on this device.</p></div><button id=back>Back to workspace</button></div>
+<div class=grid>
+<article class=panel><h3 data-i=lock>Seal protected text</h3>
+<p id=preview dir=auto></p><label><input type=checkbox id=reviewed> I checked this text for missed personal data.</label>
+<label>New passphrase<input type=password autocomplete=new-password id=keyA placeholder="At least 14 characters"></label>
+<label>Repeat passphrase<input type=password autocomplete=new-password id=keyB></label>
+<button class=primary id=seal data-i=down>Encrypt & download</button><p role=status id=sealStatus></p>
+<p class=note>Use a unique passphrase and share it separately. There is no password recovery. Plain TXT exports remain unencrypted.</p>
+</article>
+<article class=panel><h3 data-i=shield>Verify & open</h3>
+<label>Encrypted Satr file<input type=file accept=".satr" id=packet></label>
+<label>Passphrase<input type=password autocomplete=off id=unlockKey></label>
+<label>Trusted block hash (optional)<input type=text autocomplete=off spellcheck=false id=trusted placeholder="64 hexadecimal characters"></label>
+<button id=verify class=primary>Check integrity & decrypt</button><p role=status id=verifyStatus></p>
+<p class=note>Compare with a hash received through a trusted channel to detect a substituted or older file.</p>
+<p id=opened hidden dir=auto></p><button id=hideText hidden>Clear decrypted text</button>
+</article></div>
+<article class=panel><div class=row><h3 data-i=scan>Local blockchain</h3><span class=pill>Single node · SHA-256</span></div>
+<p id=feedback role=status aria-live=polite>Seal a document to create the first block.</p>
+<div id=blocks></div><div id=receipt hidden><small>Latest block hash · Save separately for verification</small><code id=headHash></code><button class=mini id=saveHead>Save hash</button></div>
+<p class=note>Each seal adds a salted fingerprint of the protected text to this session’s chain. The encrypted file carries the chain up to that block. Verification checks every link and proof of work. A single browser can rebuild the chain. There is no distributed consensus, identity check or independent timestamp.</p></article>
+<article class=panel><h3>Security controls</h3><div class=controls><div><strong>AES-256-GCM</strong><p>Authenticated encryption detects file edits and incorrect keys.</p></div><div><strong>PBKDF2-SHA-256</strong><p>600,000 iterations, fresh random salt and a new 96-bit IV per seal.</p></div><div><strong>10-minute idle reset</strong><p>Inactivity clears the workspace and session chain. Downloads and clipboard stay on your device.</p></div></div></article>
+<article class=panel><div class=row><h3>Quality checks</h3><button id=quality class=primary>Run six checks</button></div><p>Our tests use four characteristics from the ISO/IEC 25010:2023 product quality model. We chose these tests and thresholds. They do not establish ISO certification or compliance.</p><div id=qualityResult role=status class=scroll></div></article>
+</section>
+
 </main>
 <dialog id=dialog><form id=form><div class=row><h3>Document input</h3><button type=button class=mini id=cancel>Cancel</button></div><p>Use fictional data only. Up to 12,000 characters.</p><label id=drop>Drop a Word document or text file here<br><small>DOCX up to 5 MB · UTF-8 TXT up to 48 KB</small><br><input type=file id=file accept=".txt,.docx"></label><p role=status id=importInfo>Or paste the document below.</p><textarea id=input dir=auto required spellcheck=false autocomplete=off aria-label="Original document" placeholder="Paste French or Arabic text here…"></textarea><div class=row><small>Text only · Processed on this device</small><button class=primary data-i=shield>Protect document</button></div></form></dialog>
 <script>
@@ -64,7 +103,7 @@ for(let epoch=0;epoch<32;epoch++)for(let [f,y] of train){let d=.09*(y-prob(f));f
 function luhn(s){return [...s].reverse().reduce((v,c,i)=>v+(i%2?+c*2-(c>4?9:0):+c),0)%10===0}
 function scan(raw,mode='balanced',manual=[],kept=new Set()){
  let s=digits(raw),hits=[],add=(a,b,t,why)=>{if(!hits.some(h=>a<h.b&&b>h.a))hits.push({a,b,t,why})}
- for(let h of manual)add(h.a,h.b,'MANUAL','Selected by reviewer')
+
  function rule(re,t,why='Pattern',group=0){for(let m of s.matchAll(re)){let v=m[group].trim(),a=m.index+m[0].lastIndexOf(v);add(a,a+v.length,t,why)}}
  rule(/[\p{L}\d._%+-]+@[\p{L}\d.-]+\.[a-z]{2,}/giu,'EMAIL')
  rule(/(?:adresse|domicilié[e]? à|العنوان|عنوان)\s*[:：-]?[ \t]*([^\n;؛!؟.]{4,100})/giu,'ADDRESS','Address label',1)
@@ -91,6 +130,14 @@ function scan(raw,mode='balanced',manual=[],kept=new Set()){
  }
  if(mode==='strict')rule(/\d+(?:[., /-]\d+)*/g,'NUMBER','All numbers')
  hits=hits.filter(h=>!kept.has(h.a+':'+h.b))
+ for(let h of manual){
+  let a=h.a,b=h.b
+  hits=hits.filter(x=>{
+   if(a>=x.b||b<=x.a)return true
+   a=Math.min(a,x.a);b=Math.max(b,x.b);return false
+  })
+  add(a,b,'MANUAL','Selected by reviewer')
+ }
  let ids=new Map(),counts={},out='',pos=0
  for(let h of hits.sort((a,b)=>a.a-b.a)){
  let v=s.slice(h.a,h.b).toLowerCase().replace(/\s+/g,' ')
@@ -207,6 +254,12 @@ async function readWord(file){
     data=new Uint8Array(await new Blob(chunks).arrayBuffer())
    }
    if(data.length!==u32(pos+24))throw Error()
+   let crc=0xffffffff
+   for(let byte of data){
+    crc^=byte
+    for(let bit=0;bit<8;bit++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)
+   }
+   if((~crc>>>0)!==u32(pos+16))throw Error()
    const xml=decode(data)
    if(/<!DOCTYPE|<!ENTITY/i.test(xml))throw Error()
    const doc=new DOMParser().parseFromString(xml,'application/xml')
@@ -271,7 +324,7 @@ function updateReview(counts){
  $('notice').textContent=kept.size?kept.size+' detected span(s) left visible by reviewer. Check before sharing.':''
  $('notice').hidden=!kept.size
  $('report').onclick=()=>{
-  let report={version:'Satr C4 1.1',mode:$('mode').value,maskedByType:counts,distinctTokens:result.unique,keptByReviewer:kept.size,operation:states[0],amount:states[1]}
+  let report={version:'Satr C4 2.0',mode:$('mode').value,maskedByType:counts,distinctTokens:result.unique,keptByReviewer:kept.size,operation:states[0],amount:states[1]}
   download(JSON.stringify(report,null,2),'satr-review.json')
  }
 }
@@ -320,7 +373,7 @@ function render(){
  $('items').querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{
   let h=hits[i]
   snapshot()
-  if(h.t==='MANUAL')manual=manual.filter(m=>position(m)!==position(h))
+  if(h.t==='MANUAL')manual=manual.filter(m=>m.a>=h.b||m.b<=h.a)
   else kept.add(position(h))
   render()
  })
@@ -341,7 +394,7 @@ $('drop').ondragover=e=>e.preventDefault()
 $('drop').ondrop=e=>{e.preventDefault();importText(e.dataTransfer.files[0])}
 $('undo').onclick=()=>{let state=historyStack.pop();manual=state.manual;kept=state.kept;render()}
 $('restore').onclick=()=>{snapshot();manual=[];kept.clear();render()}
-$('form').onsubmit=e=>{e.preventDefault();if(!input.value.trim()||input.value.length>12000)return alert('Enter 1–12,000 characters.');sample.value='custom';loadDoc(input.value);dialog.close()}
+$('form').onsubmit=e=>{e.preventDefault();if(!input.value.trim()||input.value.length>12000)return alert('Enter 1–12,000 characters.');sample.value='custom';loadDoc(input.value.replace(/[\u200B\u202A-\u202E\u2066-\u2069\uFEFF]/g,''));dialog.close()}
 $('mask').onmousedown=e=>e.preventDefault()
 $('mask').onclick=()=>{
  let sel=getSelection(),v=sel.toString().trim()
@@ -365,6 +418,154 @@ function evaluate(){
  $('run').onclick=()=>{evaluate();$('run').textContent='Completed ✓'}
  b.errors.forEach(([,s],j)=>$('case'+j).onclick=()=>{sample.value='custom';$('mode').value='balanced';loadDoc(s);page(false)})
 }
-function page(ev){$('workspace').hidden=ev;$('benchmark').hidden=!ev;$('ws').classList.toggle('active',!ev);$('ev').classList.toggle('active',ev);if(ev)evaluate();window.scrollTo(0,0)}
+function page(ev){cleanVault();$('vault').hidden=true;$('security').classList.remove('active');$('workspace').hidden=ev;$('benchmark').hidden=!ev;$('ws').classList.toggle('active',!ev);$('ev').classList.toggle('active',ev);if(ev)evaluate();window.scrollTo(0,0)}
 $('ws').onclick=()=>page(false);$('ev').onclick=()=>page(true)
+
+let chain=[],revision=0,idleTimer
+const utf=new TextEncoder(),hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('')
+function unhex(s,n){
+ if(typeof s!=='string'||!s.length||s.length%2||n&&s.length!==2*n||!/^[0-9a-f]+$/.test(s))throw Error()
+ return Uint8Array.from(s.match(/../g),v=>parseInt(v,16))
+}
+const random=n=>crypto.getRandomValues(new Uint8Array(n))
+async function sha(s){return hex(await crypto.subtle.digest('SHA-256',utf.encode(s)))}
+async function key(pass,salt){
+ const base=await crypto.subtle.importKey('raw',utf.encode(pass),'PBKDF2',false,['deriveKey'])
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+}
+const genesis='0'.repeat(64)
+const digest=(index,prev,salt,commit,nonce)=>sha(JSON.stringify(['Satr-v2',index,prev,salt,commit,nonce]))
+async function mine(text,blocks,rev){
+ let salt=hex(random(16)),commit=await sha(salt+text),prev=blocks.at(-1)?.hash||genesis
+ for(let nonce=0;nonce<100000;nonce++){
+  if(rev!==revision)throw Error()
+  let hash=await digest(blocks.length,prev,salt,commit,nonce)
+  if(hash.startsWith('00'))return {prev,salt,commit,nonce,hash}
+ }
+ throw Error()
+}
+async function validate({text,blocks},trusted){
+ if(typeof text!=='string'||!text||text.length>150000||!Array.isArray(blocks)||!blocks.length||blocks.length>128)throw Error()
+ let prev=genesis
+ for(let [i,b] of blocks.entries()){
+  unhex(b.salt,16);unhex(b.commit,32)
+  if(b.prev!==prev||!Number.isSafeInteger(b.nonce)||b.nonce<0||b.nonce>=100000||b.hash!==await digest(i,prev,b.salt,b.commit,b.nonce)||!b.hash.startsWith('00'))throw Error()
+  prev=b.hash
+ }
+ const last=blocks.at(-1)
+ if(last.commit!==await sha(last.salt+text)||trusted&&trusted!==prev)throw Error()
+ return prev
+}
+const params=iv=>({name:'AES-GCM',iv,additionalData:utf.encode('SATR2'),tagLength:128})
+async function pack(text,blocks,pass){
+ const salt=random(16),iv=random(12)
+ const data=await crypto.subtle.encrypt(params(iv),await key(pass,salt),utf.encode(JSON.stringify({text,blocks})))
+ return ['SATR2',hex(salt),hex(iv),hex(data)].join('.')
+}
+async function unpack(s,pass,trusted){
+ const parts=s.split('.')
+ if(parts.length!==4||parts[0]!=='SATR2')throw Error()
+ let decoded=await crypto.subtle.decrypt(params(unhex(parts[2],12)),await key(pass,unhex(parts[1],16)),unhex(parts[3]))
+ const payload=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(decoded))
+ await validate(payload,trusted)
+ return payload
+}
+function feedback(s,error=false){$('feedback').textContent=s;$('feedback').className=error?'err':'';for(let id of ['sealStatus','verifyStatus'])$(id).textContent=''}
+function notifyAt(id,s,err=false){feedback(s,err);$(id).textContent=s;$(id).style.color=err?'#a02a35':'#08644f'}
+function showChain(blocks){
+ $('blocks').replaceChildren()
+ blocks.forEach((b,i)=>{let el=document.createElement('div');el.textContent='Block '+(i+1)+' · '+b.hash.slice(0,10)+'…';$('blocks').append(el)})
+ $('blocks').scrollLeft=$('blocks').scrollWidth
+ $('receipt').hidden=!blocks.length
+ $('headHash').textContent=blocks.at(-1)?.hash||''
+}
+function hidePlain(){ $('opened').textContent='';$('opened').hidden=$('hideText').hidden=true }
+function cleanVault(){
+ revision++;hidePlain()
+ for(let id of ['packet','trusted','unlockKey','keyA','keyB'])$(id).value=''
+ $('reviewed').checked=false;$('preview').textContent=''
+ $('seal').disabled=$('verify').disabled=false
+ showChain(chain);feedback(chain.length?'Current session chain':'Seal a document to create the first block.')
+}
+function forget(){
+ chain=[];cleanVault();dialog.close();input.value='';$('file').value='';sample.value='custom';loadDoc('');page(false)
+}
+let deadline=0
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hidePlain();for(let id of ['keyA','keyB','unlockKey'])$(id).value=''}else if(Date.now()>deadline)forget()})
+function clockReset(){deadline=Date.now()+600000;clearTimeout(idleTimer);idleTimer=setTimeout(forget,600000)}
+for(let event of ['pointerdown','keydown','input','wheel'])document.addEventListener(event,clockReset,{passive:true})
+clockReset()
+$('clear').onclick=forget
+$('hideText').onclick=hidePlain
+for(let id of ['packet','trusted','unlockKey'])$(id).oninput=()=>{hidePlain();$('verifyStatus').textContent=''}
+$('security').onclick=()=>{
+ page(false);$('workspace').hidden=true;$('vault').hidden=false
+ $('ws').classList.remove('active');$('security').classList.add('active')
+ $('preview').textContent=result.out||'No text loaded. Open a document in Workspace first.'
+ $('seal').disabled=!raw
+}
+$('back').onclick=()=>page(false)
+$('saveHead').onclick=()=>download($('headHash').textContent,'satr-block-hash.txt')
+$('seal').onclick=async()=>{
+ const pass=$('keyA').value,rev=revision,text=result.out
+ if(!text||!$('reviewed').checked)return notifyAt('sealStatus','Review the text and check the box first.',true)
+ if(pass.trim().length<14||pass!==$('keyB').value)return notifyAt('sealStatus','Enter matching passphrases of at least 14 characters.',true)
+ if(chain.length>=128)return notifyAt('sealStatus','Session full. Save the hash and clear the workspace.',true)
+ $('keyA').value=$('keyB').value='';$('seal').disabled=$('verify').disabled=true
+ notifyAt('sealStatus','Computing proof and encrypting…')
+ try{
+  const next=[...chain,await mine(text,chain,rev)]
+  const file=await pack(text,next,pass)
+  if(rev!==revision)return
+  download(file,'protected-'+next.length+'.satr');chain=next;showChain(chain)
+  $('reviewed').checked=false;notifyAt('sealStatus','Encrypted file created. Save the block hash below separately.')
+ }catch{if(rev===revision)notifyAt('sealStatus','Encryption failed. Use a current browser on HTTPS.',true)}
+ finally{if(rev===revision)$('seal').disabled=$('verify').disabled=false}
+}
+$('verify').onclick=async()=>{
+ hidePlain()
+ const f=$('packet').files[0],pass=$('unlockKey').value,trusted=$('trusted').value.trim().toLowerCase(),rev=revision
+ if(!f||f.size>1500000||!pass)return notifyAt('verifyStatus','Choose a .satr file up to 1.5 MB and enter its passphrase.',true)
+ $('unlockKey').value='';$('verify').disabled=$('seal').disabled=true
+ notifyAt('verifyStatus','Verifying…')
+ try{
+  let data=await unpack(await f.text(),pass,trusted)
+  if(rev!==revision||f!==$('packet').files[0]||trusted!==$('trusted').value.trim().toLowerCase())return
+  showChain(data.blocks);$('opened').textContent=data.text;$('opened').hidden=$('hideText').hidden=false
+  notifyAt('verifyStatus','File authenticated. All '+data.blocks.length+' block(s) verified. '+(trusted?'Trusted hash matched.':'No independent hash supplied.'))
+ }catch{if(rev===revision)notifyAt('verifyStatus','Verification failed. Check the file, passphrase and trusted hash.',true)}
+ finally{if(rev===revision){$('verify').disabled=false;$('seal').disabled=!raw}}
+}
+$('quality').onclick=async()=>{
+ const button=$('quality'),out=$('qualityResult'),rows=[]
+ button.disabled=true;out.textContent='Testing synthetic data on this device…'
+ const run=async(name,test)=>{
+  try{rows.push([name,await test()?'Pass':'Fail'])}catch{rows.push([name,'Fail'])}
+ }
+ const t='Contact test@example.test et test@example.test'
+ await run('Functional suitability · Consistent tokens',()=>scan(t).out==='Contact [EMAIL_1] et [EMAIL_1]')
+ await run('Functional suitability · 36 utility points',()=>bench('balanced').after===36)
+ await run('Reliability · Damaged Word file rejected',async()=>{try{await readWord(new Blob(['bad']))}catch{return true}return false})
+ await run('Interaction capability · Review correction can be reversed',()=>{
+  const a=scan(t).out
+  return scan(t,'balanced',[],new Set(['8:25'])).out!==a&&scan(t).out===a
+ })
+ await run('Security · Tampered ciphertext rejected',async()=>{
+  const msg='Fictional',pass=hex(random(24)),blocks=[await mine(msg,[],revision)]
+  const sealed=await pack(msg,blocks,pass)
+  if((await unpack(sealed,pass,blocks[0].hash)).text!==msg)return false
+  try{await unpack(sealed.slice(0,-1)+(sealed.endsWith('a')?'b':'a'),pass,'')}catch{return true}
+  return false
+ })
+ await run('Security · Broken chain rejected',async()=>{
+  const b=await mine('Test',[],revision)
+  await validate({blocks:[b],text:'Test'},b.hash)
+  b.prev='1'.repeat(64)
+  try{await validate({blocks:[b],text:'Test'},'')}catch{return true}
+  return false
+ })
+ out.innerHTML=table(['Local test',rows.filter(x=>x[1]==='Pass').length+' / '+rows.length+' passed'],rows)
+ button.disabled=false
+}
+window.addEventListener('pagehide',forget)
 </script></html>
