@@ -1,0 +1,232 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Satr · Document privacy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#162d31;font:14px Arial,sans-serif}main,nav{width:min(1190px,93%);margin:auto}header{background:#102f33;color:white}nav,.row,.group,button,h3,.pill,.legend{display:flex;align-items:center;gap:10px}nav{height:74px;gap:32px}.brand{font-size:28px;font-weight:bold;letter-spacing:-1.4px;margin-right:24px}svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.brand svg{width:35px;height:38px;color:#adf7ce}button,select{font:600 14px Arial;color:inherit;background:white;border:1px solid #d6dfe1;border-radius:9px;padding:0 15px;height:40px;cursor:pointer;justify-content:center}select{padding:0 9px}button:hover,select:hover{filter:brightness(.95)}nav button{height:100%;background:none;border:0;border-radius:0;color:#b3c6c8;border-bottom:3px solid transparent;padding:3px 2px 0}nav button.active,nav button:hover{color:white;border-color:#a3ebbb}.local{margin-left:auto;color:#baf0d1;font-size:13px}.row{justify-content:space-between;flex-wrap:wrap}.group{flex-wrap:wrap}main{padding:36px 0}.intro{margin-bottom:27px}h1{font-size:clamp(29px,3vw,37px);margin:0 0 8px;letter-spacing:-1.5px}p{color:#566b71;margin:0;line-height:1.6}h3{margin:0;font-size:17px;letter-spacing:-.35px}.primary{background:#087761;border-color:#087761;color:white}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}article,dialog{border:1px solid #dae2e4;background:white;border-radius:16px;min-width:0;box-shadow:0 3px 6px #0b253305;overflow:hidden}.head,footer{padding:15px 21px;border-bottom:1px solid #e3e8ea;min-height:68px}.head h3 svg{width:20px;height:20px}.safe .head{background:#edf9f3;color:#08644f;border-color:#d5ebe1}.safe{border-color:#bcded3}.mini{height:34px;font-size:13px;padding:0 11px;gap:7px}.plain{border:none;background:transparent;color:#52696f}.doc,textarea{padding:21px 24px;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.85 Arial;color:#263c40;height:352px;overflow:auto;display:block;width:100%;border:0;unicode-bidi:plaintext}.doc:lang(ar){font-size:18px}footer{border:0;border-top:1px solid #e3e8ea;min-height:57px;padding:11px 20px;font-size:13px;color:#576b72}.pill{background:#e3f5ec;border-radius:20px;color:#11624e;padding:6px 11px;font-size:12px;font-weight:bold}.panel{margin-top:18px;padding:22px 24px}.legend{flex-wrap:wrap;margin:19px 0 0;gap:12px}.tag,mark{background:var(--bg,#e1ebef);color:var(--ink,#324961);padding:3px 4px;border-radius:5px}.PERSON{--bg:#eee6ff;--ink:#6335a5}.PHONE{--bg:#ffedcf;--ink:#8b4a04}.RIB,.ACCOUNT,.CCP{--bg:#def0ff;--ink:#155e9a}.EMAIL,.DOB{--bg:#ffe3eb;--ink:#a82a53}.CARD,.ADDRESS{--bg:#d9f4eb;--ink:#086450}.tag{padding:8px 13px;font-weight:600;font-size:13px;border-radius:7px}.tag b{padding-left:10px;margin-left:10px;border-left:1px solid #0002}.safe mark{font:600 14px monospace;unicode-bidi:isolate;direction:ltr;display:inline-block;line-height:1.25}.note{margin-top:18px;font-size:13px;color:#52676d;line-height:1.6}.note svg{vertical-align:middle;margin-right:6px}dialog{width:min(690px,94%);padding:24px;color:inherit;overflow:auto}dialog::backdrop{background:#0a252a88}textarea{border:1px solid #bcc;margin:18px 0;border-radius:10px;resize:vertical}table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid #e6ebec}th{color:#546b70;background:#f4f7f7}summary{cursor:pointer;font-weight:bold;margin:14px 0}details p{margin:10px 0}strong{color:#173b40}.scroll{overflow:auto}small{font-size:13px;color:#62757a}button:disabled{opacity:.5;cursor:default}[hidden]{display:none!important}
+@media(max-width:900px){.intro{gap:17px}.grid{grid-template-columns:1fr}.doc{height:auto;min-height:160px;max-height:420px}.local span{display:none}nav{gap:16px}.brand{margin:0}.head,footer,.panel,.doc{padding:14px}.mini{padding:0 8px}main{padding:22px 0}nav button svg{display:none}select{max-width:100%}}
+@media(max-width:480px){nav{gap:10px}.brand{font-size:23px;gap:4px}nav button{font-size:12px}.local{display:none}.group{gap:6px}.head h3{font-size:15px}button,select{font-size:13px;padding:0 9px}.intro .group{width:100%}.intro select{flex:1;min-width:120px;width:140px}.mini svg{width:14px}.head{gap:6px}}
+</style>
+<header><nav><div class="brand group"><svg viewBox="0 0 36 38"><path stroke-width="4" d="M30 13V8L18 3 5 8v11q0 10 13 16l5-3M6 23l15-9M13 26l17-10v4q0 5-4 9"/></svg>Satr</div><button id=ws class=active data-i=grid>Workspace</button><button id=ev data-i=chart>Benchmark</button><div class="local group" data-i=lock><span>Local processing</span></div></nav></header>
+<main>
+<section id=workspace>
+<div class="row intro"><div><h1>Document protection</h1><p>Detect sensitive data and replace it with consistent placeholders.</p></div>
+<div class=group><select id=sample aria-label="Synthetic examples"></select><button class=primary id=paste data-i=plus>New document</button></div></div>
+<div class=grid>
+<article><div class="row head"><h3 data-i=doc>Original text</h3><div class=group><button id=edit class="mini plain" data-i=pen>Edit</button><button id=clear class="mini plain" data-i=trash>Clear</button></div></div>
+<div id=src class=doc dir=auto></div>
+<footer class=row><span id=count></span><button id=mask class=mini data-i=eye>Mask selection</button></footer></article>
+<article class=safe><div class="row head"><h3 data-i=shield>Protected text</h3><div class=group><button id=copy class="mini primary" data-i=copy>Copy</button><button class=mini id=save data-i=down>Export</button></div></div>
+<div id=dest class=doc dir=auto></div>
+<footer class=row><span class=pill data-i=lock>Mapping excluded</span><span id=repeats></span></footer></article>
+</div>
+<article class=panel><div class=row><h3 data-i=scan>Detection summary</h3><div class=group><small id=stats></small><select class=mini id=mode aria-label="Masking method"><option value=balanced>Balanced · AI + rules</option><option value=strict>Strict · All numbers</option><option value=rules>Rules only · No names</option></select></div></div><div class=legend id=legend></div><details id=log><summary>Inspect detections</summary><div class=scroll id=items></div></details></article>
+<div class=note data-i=info>Use fictional data only. Review both panels before sharing. Names and unlabelled identifiers may be missed. Select missed text on the left to mask it.</div>
+</section>
+<section id=benchmark hidden></section>
+</main>
+<dialog id=dialog><form id=form><div class=row><h3>Document input</h3><button type=button class=mini id=cancel>Cancel</button></div><p>Paste fictional text or load a UTF-8 text file. Up to 12,000 characters.</p><textarea id=input dir=auto required spellcheck=false autocomplete=off aria-label="Original document" placeholder="Paste French or Arabic text here…"></textarea><div class=row><input type=file id=file accept=".txt,text/plain"><button class=primary data-i=shield>Protect document</button></div></form></dialog>
+<script>
+const types={PERSON:'Name',PHONE:'Phone',EMAIL:'Email',RIB:'RIB / RIP',CARD:'Card',NIN:'National ID',NIF:'Tax ID',CCP:'CCP',DOB:'Birth date',ADDRESS:'Address',ACCOUNT:'Account',LONG:'Long number',MANUAL:'Manual',NUMBER:'Number'}
+const digits=s=>s.replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)%16)).replace(/\u00a0/g,' ')
+const words=s=>[...s.matchAll(/[\p{L}\p{M}]+(?:[-’'][\p{L}\p{M}]+)*/gu)]
+// Logistic regression over adjacent word pairs. Only synthetic training phrases.
+const first='Amine Sara Yacine Inès Lila Riad Nadia Karim Samir Salim Malek Amina Imane Yasmine أمين سمير سارة ليلى مريم يوسف كريم نادية علي ياسين سلمى أمينة'.split(' ')
+const last='Bensaid Meziane Belkacem Amrani Haddad Benali Saidi Mansouri حداد بنعلي مراد قادري منصوري بوسعيد'.split(' ')
+const cues='Mme M Mr Monsieur Madame Client Cliente Titulaire Nom Bénéficiaire Demandeur السيد السيدة العميل الزبون المستفيد الاسم'.toLowerCase().split(' ')
+const verbs='demande signale confirme souhaite conteste déclare réclame sollicite a reçoit يطلب يؤكد تطلب أبلغ قدم ترفض يشكو'.split(' ')
+function features(w,i){
+ const a=w[i][0],b=w[i+1][0],prev=w[i-1]?.[0].toLowerCase(),next=w[i+2]?.[0].toLowerCase()
+ const cap=x=>/^\p{Lu}/u.test(x), ar=/\p{Script=Arabic}/u.test(a)
+ return ['bias',cues.includes(prev)&&'cue',verbs.includes(next)&&'verb',cap(a)&&cap(b)&&'caps',ar&&'arabic',first.some(x=>x.toLowerCase()==a.toLowerCase())&&'first',last.some(x=>x.toLowerCase()==b.toLowerCase())&&'last',(!ar&&(!cap(a)||!cap(b)))&&'lower',/^(de|du|la|le|من|في|إلى|طلب|تحويل|حساب|العميل|السيد|السيدة|رقم|على|تم)$/i.test(b)&&'stop'].filter(Boolean)
+}
+const weights={}
+function prob(f){return 1/(1+Math.exp(-f.reduce((n,k)=>n+(weights[k]||0),0)))}
+const train=[]
+function example(s,at=-1){let w=words(s);for(let i=0;i<w.length-1;i++)train.push([features(w,i),+(i===at)])}
+for(let i=0;i<84;i++){
+ let ar=i%2, a=i%3?'Sara':'Dounia',b=i%4?'Belkacem':'Ziani'
+ if(ar){a=i%3?'سمير':'جمال';b=i%4?'حداد':'زاوي'}
+ example((i%5?cues[i%cues.length]+' ':'')+a+' '+b+(i%4? ' '+verbs[i%verbs.length]:''),i%5?1:0)
+ example(['Banque Centrale Agence Constantine','Service Client demande de crédit','طلب تحويل مبلغ إلى حساب','العميل يطلب تحويل مبلغ','Dossier Client en attente','Carte Gold expire demain','Le client conteste le débit'][i%7])
+}
+for(let epoch=0;epoch<32;epoch++)for(let [f,y] of train){let d=.09*(y-prob(f));for(let k of f)weights[k]=(weights[k]||0)*.99995+d}
+function luhn(s){return [...s].reverse().reduce((v,c,i)=>v+(i%2?+c*2-(c>4?9:0):+c),0)%10===0}
+function scan(raw,mode='balanced',manual=[]){
+ let s=digits(raw),hits=[],add=(a,b,t,why)=>{if(!hits.some(h=>a<h.b&&b>h.a))hits.push({a,b,t,why})}
+ for(let h of manual)add(h.a,h.b,'MANUAL','Selected by reviewer')
+ function rule(re,t,why='Pattern',group=0){for(let m of s.matchAll(re)){let v=m[group].trim(),a=m.index+m[0].lastIndexOf(v);add(a,a+v.length,t,why)}}
+ rule(/[\p{L}\d._%+-]+@[\p{L}\d.-]+\.[a-z]{2,}/giu,'EMAIL')
+ rule(/(?:adresse|domicilié[e]? à|العنوان|عنوان)\s*[:：-]?[ \t]*([^\n;؛!؟.]{4,100})/giu,'ADDRESS','Address label',1)
+ rule(/(?:né[e]?(?: le)?|naissance|dob|تاريخ الميلاد|مواليد)\s*[:：-]?\s*(\d{1,4}[/.-]\d\d?[/.-]\d{2,4})/giu,'DOB','Birth label',1)
+ for(let [t,label] of Object.entries({RIB:'RIB|RIP',NIF:'NIF|الرقم الجبائي',NIN:'NIN|رقم التعريف الوطني',CCP:'CCP|الحساب البريدي',ACCOUNT:'compte|account|رقم الحساب'}))
+ rule(new RegExp('(?:'+label+')(?:[ \\t]*(?:n°|numéro))?[ \\t]*[:#-]?[ \\t]*(\\d(?:[ .\\t/-]?\\d){4,23})(?!\\d)','giu'),t,'Identifier label',1)
+ rule(/(?<!\d)(?:(?:\+|00)?213[ .-]?(?:\(0\)[ .-]?)?|0)[567](?:[ .-]?\d){8}(?!\d)/g,'PHONE','DZ mobile')
+ for(let m of s.matchAll(/(?<!\d)\d(?:[ .-]?\d){11,}(?!\d)/g)){
+ let n=m[0].replace(/\D/g,''),card=n.length<=19&&luhn(n)
+ add(m.index,m.index+m[0].length,n.length==20?'RIB':card?'CARD':n.length==18?'NIN':n.length==15?'NIF':n.length==16?'CARD':'LONG',card&&n.length<=19?'Luhn pass':'Length heuristic')
+ }
+ if(mode!=='rules'){
+ let w=words(s),pairs=[]
+ for(let i=0;i<w.length-1;i++){
+ let a=w[i].index,b=w[i+1].index+w[i+1][0].length
+ if(!/^[ \t]+$/.test(s.slice(a+w[i][0].length,w[i+1].index)))continue
+ let p=prob(features(w,i));if(p>.49)pairs.push({a,b,p})
+ }
+ for(let {a,b} of pairs.sort((x,y)=>y.p-x.p))add(a,b,'PERSON','Local name model')
+ let seenNames=new Set();for(let h of [...hits].filter(h=>h.t==="PERSON")){if(seenNames.has(s.slice(h.a,h.b)))continue;seenNames.add(s.slice(h.a,h.b))
+ let v=s.slice(h.a,h.b)
+ rule(new RegExp('(?<![\\p{L}])'+v.replace(/\s+/g,'[ \\t]+')+'(?![\\p{L}])','giu'),'PERSON','Repeated name')
+ }
+ }
+ if(mode==='strict')rule(/\d+(?:[., /-]\d+)*/g,'NUMBER','All numbers')
+ let ids=new Map(),counts={},out='',pos=0
+ for(let h of hits.sort((a,b)=>a.a-b.a)){
+ let v=s.slice(h.a,h.b).toLowerCase().replace(/\s+/g,' ')
+ if(!['PERSON','ADDRESS','EMAIL','MANUAL'].includes(h.t))v=v.replace(/\D/g,'')
+ if(h.t==='PHONE')v=v.replace(/^(?:00)?2130?/,'0')
+ let k=h.t+':'+v
+ if(!ids.has(k)){let token;do{counts[h.t]=(counts[h.t]||0)+1;token='['+h.t+'_'+counts[h.t]+']'}while(raw.includes(token));ids.set(k,token)}
+ h.token=ids.get(k);out+=raw.slice(pos,h.a)+h.token;pos=h.b
+ }
+ return {hits,out:out+raw.slice(pos),unique:ids.size}
+}
+const samples=[
+['Transfer dispute · FR',`Objet : Virement en attente
+
+Mme {PERSON:Inès Mansouri} signale un virement de 48 500 DZD effectué le 12/12/2026 vers le compte suivant :
+
+RIB : {RIB:007 00123 4567890123 45}
+Téléphone : {PHONE:0550 12 34 56}
+E-mail : {EMAIL:ines.m@example.test}
+
+{PERSON:Inès Mansouri} souhaite une confirmation sous 48 heures.`],
+['Card dispute · AR',`الموضوع : اعتراض على عملية سحب
+
+السيد {PERSON:يوسف حداد} يطلب مراجعة عملية سحب بقيمة ١٢٥٠٠ دج يوم ١١/١٢/٢٠٢٦.
+
+رقم البطاقة : {CARD:4111-1111-1111-1111}
+الهاتف : {PHONE:٠٦٦١ ٢٢ ٣٣ ٤٤}
+رقم التعريف الوطني : {NIN:١٢٣٤٥٦٧٨٩٠١٢٣٤٥٦٧٨}
+
+يرجى الاتصال بالسيد {PERSON:يوسف حداد} خلال ٢٤ ساعة.`],
+['Postal account · FR + AR',`Client : {PERSON:Karim Haddad}
+CCP : {CCP:12345678-90}
+NIF : {NIF:123 456 789 012 345}
+Adresse : {ADDRESS:12 rue fictive, Constantine}
+Né le {DOB:01/02/1990}
+
+طلب تحويل 3500 دج
+Contact : {PHONE:+213 555 01 02 03} ou {PHONE:0555.01.02.03}.`],
+['Business memo · FR',`Service Client
+Virement de 25000 DZD à valider avant le 15/12/2026. Frais : 120 DZD. Réponse sous 72 heures.`]]
+const test=[
+['Virement de 2800 DZD pour Mme {PERSON:Lila Benali}. {PERSON:Lila Benali} confirme.', 'transfer','2800'],
+['السيدة {PERSON:مريم مراد} تطلب سحب ٥٠٠ دج. الهاتف {PHONE:٠٥٥٠١٢٣٤٥٦}.','withdrawal','500'],
+['RIP {RIB:123-22222-0000000000-01}. Dépôt de 7500 DZD. CCP {CCP:3456789/12}.','deposit','7500'],
+['Retrait de 1 200 DA. Carte {CARD:5555 5555 5555 4444}. Contact {EMAIL:a+b@example.test}.','withdrawal','1200'],
+['تحويل 4000 دج. رقم التعريف الوطني: {NIN:111111111111111111}، رقم الحساب: {ACCOUNT:123456789}.','transfer','4000'],
+['NIF : {NIF:123.456.789.123.456}. Virement de 30 000 DZD. NIN {NIN:012345678912345678}.','transfer','30000'],
+['Dépôt de 300 DA. Adresse : {ADDRESS:4 rue des Tests, Oran}. Date de naissance : {DOB:1998-07-12}.','deposit','300'],
+['إيداع ٢٣٠٠ دج. العنوان: {ADDRESS:حي المثال، عنابة}؛ تاريخ الميلاد: {DOB:١٢/١٠/١٩٩٥}.','deposit','2300'],
+['Retrait 900 DZD. Appeler {PHONE:+213-661-23-45-67} ou {PHONE:0661 23 45 67}.','withdrawal','900'],
+['Carte Gold : retrait de 60 DA le 21/06/2025. Agence 123.','withdrawal','60'],
+['طلب تحويل 200 دج خلال 24 ساعة.','transfer','200'],
+['Dépôt 650 DA par {PERSON:Nora Touati}. Courriel {EMAIL:nora@example.test}.','deposit','650'],
+['Compte n° {ACCOUNT:9876 5432 10}. CCP: {CCP:00123456 78}. Retrait 3300 DZD.','withdrawal','3300'],
+['RIB {RIB:22200123456789012345}. Virement de 42 DZD. Carte {CARD:4111111111111112}.','transfer','42'],
+['إيداع 900 دج. المستفيد {PERSON:علي قادري}. الرقم الجبائي {NIF:123456789123456}.','deposit','900'],
+['Référence interne 123456789012. Virement 600 DZD sous 24 h.','transfer','600'],
+['سحب ٧٥٠ دج. اتصل بـ {PERSON:فريد زروال} على {PHONE:٠٧٧٠-١٢-٣٤-٥٦}.','withdrawal','750'],
+['Mme {PERSON:Amel Kaci} demande un dépôt de 720 DA. Née le {DOB:03.06.1988}.','deposit','720']]
+function parse(s){
+ let raw='',gold=[],pos=0
+ for(let m of s.matchAll(/\{(\w+):([^}]+)\}/g)){raw+=s.slice(pos,m.index);gold.push({a:raw.length,b:raw.length+m[2].length,t:m[1]});raw+=m[2];pos=m.index+m[0].length}
+ return {raw:raw+s.slice(pos),gold}
+}
+function task(s,intent,amount){
+ s=digits(s)
+ let kind=/virement|تحويل/i.test(s)?'transfer':/retrait|سحب/i.test(s)?'withdrawal':/dépôt|إيداع/i.test(s)?'deposit':''
+ let value=s.match(/(\d[\d ]*)\s*(?:DA|DZD|دج)/i)?.[1].replace(/ /g,'')
+ return +(intent===kind)+ +(value===amount)
+}
+function bench(mode){
+ let rows={},before=0,after=0,errors=[]
+ for(let [s,i,v] of test){
+ let {raw,gold}=parse(s),{hits,out}=scan(raw,mode)
+ before+=task(raw,i,v);after+=task(out,i,v)
+ let same=(h,g)=>h.a===g.a&&h.b===g.b&&h.t===g.t
+ for(let h of [...gold,...hits]){
+ let row=rows[h.t]??=[0,0,0]
+ if(gold.includes(h)){if(hits.some(g=>same(h,g)))row[0]++;else{row[2]++;errors.push(['Missed '+h.t,raw])}}
+ else if(!gold.some(g=>same(h,g))){row[1]++;errors.push(['Extra '+h.t,raw])}
+ }
+ }
+ let total=[0,1,2].map(j=>Object.values(rows).reduce((a,r)=>a+r[j],0))
+ return {rows,total,before,after,errors}
+}
+const $=id=>document.getElementById(id)
+const icons={grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',chart:'M4 3v18h17M9 16v-5m5 5V5m5 11V8',lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 5v2',plus:'M12 5v14M5 12h14',doc:'M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h5',pen:'M4 16L17 3l4 4L8 20l-5 1z',trash:'M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3',eye:'M3 3l18 18M3 12q7-14 18 0M3 12q6 10 14 4',shield:'M12 2l8 3v7q0 6-8 10-8-4-8-10V5zM8 11l3 3 5-5',copy:'M8 8h12v13H8zM4 16V3h11',down:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',scan:'M3 8V3h5m8 0h5v5m0 8v5h-5M8 21H3v-5m0-4h18',info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-10v.5'}
+document.querySelectorAll('[data-i]').forEach(el=>el.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[el.dataset.i]+'"/></svg>'))
+let raw='',manual=[],result
+const sample=$('sample'),src=$('src'),dest=$('dest'),dialog=$('dialog'),input=$('input')
+samples.forEach(([name],i)=>sample.add(new Option(name,i)))
+sample.add(new Option('Custom document','custom',false,false));sample.lastChild.disabled=true
+function render(){
+ result=scan(raw,$('mode').value,manual)
+ let {hits,unique}=result,pos=0,counts={}
+ src.replaceChildren();dest.replaceChildren()
+ for(let el of [src,dest]){el.lang=/^[^a-zA-Z]*[\u0600-\u06ff]/.test(raw)?'ar':'fr';el.dir=el.lang==='ar'?'rtl':'ltr'}
+ for(let h of hits){
+ counts[h.t]=(counts[h.t]||0)+1
+ for(let el of [src,dest]){
+ let m=document.createElement('mark');m.className=h.t;m.title=types[h.t]+' · '+h.why
+ m.textContent=el===src?raw.slice(h.a,h.b):h.token
+ el.append(raw.slice(pos,h.a),m)
+ }
+ pos=h.b
+ }
+ for(let el of [src,dest])el.append(raw.slice(pos)||(!raw?'Start with a new document or choose an example.':''))
+ $('count').textContent=raw.length+' characters'
+ $('stats').textContent=hits.length+' detections · '+unique+' unique'
+ $('repeats').textContent=(hits.length-unique)+((hits.length-unique)===1?' repeated mention':' repeated mentions')
+ $('legend').innerHTML=Object.entries(counts).map(([t,n])=>'<span class="tag '+t+'">'+types[t]+'<b>'+n+'</b></span>').join('')||'No matches. Check the document manually.'
+ $('log').hidden=!hits.length
+ $('items').innerHTML='<table><tr><th>Token</th><th>Source offset</th><th>Reason</th></tr>'+hits.map(h=>'<tr><td>'+h.token+'</td><td>'+h.a+'–'+h.b+'</td><td>'+h.why+'</td></tr>').join('')+'</table>'
+ for(let id of ['copy','save','mask'])$(id).disabled=!raw
+}
+function loadDoc(s){raw=s;manual=[];render();src.scrollTop=dest.scrollTop=0}
+sample.onchange=()=>loadDoc(parse(samples[+sample.value][1]).raw)
+sample.onchange()
+$('mode').onchange=render
+$('clear').onclick=()=>{sample.value='custom';loadDoc('')}
+$('paste').onclick=()=>{input.value='';dialog.showModal();input.focus()}
+$('edit').onclick=()=>{input.value=raw;dialog.showModal();input.focus()}
+$('cancel').onclick=()=>dialog.close()
+dialog.onclose=()=>{input.value='';$('file').value=''}
+$('file').onchange=async e=>{let f=e.target.files[0];if(f){if(f.size>48000||!f.name.toLowerCase().endsWith('.txt'))return alert('Choose a small .txt file.');let s=await f.text();if(dialog.open)input.value=s}}
+$('form').onsubmit=e=>{e.preventDefault();if(!input.value.trim()||input.value.length>12000)return alert('Enter 1–12,000 characters.');sample.value='custom';loadDoc(input.value);dialog.close()}
+$('mask').onmousedown=e=>e.preventDefault()
+$('mask').onclick=()=>{
+ let sel=getSelection(),v=sel.toString().trim()
+ if(!v||!src.contains(sel.anchorNode)||!src.contains(sel.focusNode))return alert('Select missed text in Original text first.')
+ let n=0
+ for(let a=raw.indexOf(v);a>=0;a=raw.indexOf(v,a+v.length)){
+ let b=a+v.length
+ if(!result.hits.some(h=>a<h.b&&b>h.a)){manual.push({a,b});n++}
+ }
+ if(!n)return alert('Select text outside an existing highlight.')
+ render()
+}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(result.out);let b=$('copy').lastChild;b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}catch{alert('Clipboard unavailable. Use Export instead.')}}
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([result.out],{type:'text/plain;charset=utf-8'}));a.download='satr-protected.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function pct(a,b){return b?(100*a/b).toFixed(1)+'%':'—'}
+function metrics([tp,fp,fn]){return [tp,fp,fn,pct(tp,tp+fp),pct(tp,tp+fn)]}
+function table(head,rows){return '<div class=scroll><table><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div>'}
+function evaluate(){
+ let b=bench('balanced'),n=test.length*2
+ $('benchmark').innerHTML='<div class="row intro"><div><h1>Privacy benchmark</h1><p>18 fictional banking cases · 30 labelled spans · French and Arabic</p></div><button class=primary id=run>Run again</button></div><article class=panel><h3>What survives masking?</h3>'+table(['Method','Correct','Extra','Missed','Precision','Recall','Task score'],[['Original text','—','—','—','—','—',b.before+'/'+n],...['rules','balanced','strict'].map((m,j)=>{let r=bench(m);return [['Rules only','Balanced','Strict'][j],...metrics(r.total),r.after+'/'+n]})])+'<p>One point for identifying the operation and one for extracting its DZD amount in each case. The same local keyword and amount extractor runs before and after masking. Strict mode hides amounts, even when the operation stays clear.</p></article><article class=panel><h3>Balanced results by type</h3>'+table(['Type','Correct','Extra','Missed','Precision','Recall'],Object.entries(b.rows).map(([t,r])=>[types[t],...metrics(r)]))+'<p>Exact span and type must match. Precision counts correct detections among all predictions. Recall counts correct detections among all labels. A dash means no denominator.</p></article><article class=panel><h3>Inspect the errors</h3><p>Open a case to review it and mask a missed name manually.</p>'+b.errors.map(([e,s],j)=>'<div class=row style="margin-top:18px"><div><strong>'+e+'</strong><p dir=auto>'+s+'</p></div><button class=mini id=case'+j+'>Review case</button></div>').join('')+'</article><p class=note>Built-in synthetic evaluation v1 · December 2026. These small development results cannot predict performance on customer records. The name model learns from separate generated phrases and shares some vocabulary with this test set.</p>'
+ $('run').onclick=()=>{evaluate();$('run').textContent='Completed ✓'}
+ b.errors.forEach(([,s],j)=>$('case'+j).onclick=()=>{sample.value='custom';$('mode').value='balanced';loadDoc(s);page(false)})
+}
+function page(ev){$('workspace').hidden=ev;$('benchmark').hidden=!ev;$('ws').classList.toggle('active',!ev);$('ev').classList.toggle('active',ev);if(ev)evaluate();window.scrollTo(0,0)}
+$('ws').onclick=()=>page(false);$('ev').onclick=()=>page(true)
+</script></html>

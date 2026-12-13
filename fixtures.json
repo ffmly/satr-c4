@@ -1,0 +1,275 @@
+[
+  {
+    "raw": "Virement de 2800 DZD pour Mme Lila Benali. Lila Benali confirme.",
+    "gold": [
+      {
+        "a": 30,
+        "b": 41,
+        "t": "PERSON"
+      },
+      {
+        "a": 43,
+        "b": 54,
+        "t": "PERSON"
+      }
+    ],
+    "intent": "transfer",
+    "amount": "2800"
+  },
+  {
+    "raw": "السيدة مريم مراد تطلب سحب ٥٠٠ دج. الهاتف ٠٥٥٠١٢٣٤٥٦.",
+    "gold": [
+      {
+        "a": 7,
+        "b": 16,
+        "t": "PERSON"
+      },
+      {
+        "a": 41,
+        "b": 51,
+        "t": "PHONE"
+      }
+    ],
+    "intent": "withdrawal",
+    "amount": "500"
+  },
+  {
+    "raw": "RIP 123-22222-0000000000-01. Dépôt de 7500 DZD. CCP 3456789/12.",
+    "gold": [
+      {
+        "a": 4,
+        "b": 27,
+        "t": "RIB"
+      },
+      {
+        "a": 52,
+        "b": 62,
+        "t": "CCP"
+      }
+    ],
+    "intent": "deposit",
+    "amount": "7500"
+  },
+  {
+    "raw": "Retrait de 1 200 DA. Carte 5555 5555 5555 4444. Contact a+b@example.test.",
+    "gold": [
+      {
+        "a": 27,
+        "b": 46,
+        "t": "CARD"
+      },
+      {
+        "a": 56,
+        "b": 72,
+        "t": "EMAIL"
+      }
+    ],
+    "intent": "withdrawal",
+    "amount": "1200"
+  },
+  {
+    "raw": "تحويل 4000 دج. رقم التعريف الوطني: 111111111111111111، رقم الحساب: 123456789.",
+    "gold": [
+      {
+        "a": 35,
+        "b": 53,
+        "t": "NIN"
+      },
+      {
+        "a": 67,
+        "b": 76,
+        "t": "ACCOUNT"
+      }
+    ],
+    "intent": "transfer",
+    "amount": "4000"
+  },
+  {
+    "raw": "NIF : 123.456.789.123.456. Virement de 30 000 DZD. NIN 012345678912345678.",
+    "gold": [
+      {
+        "a": 6,
+        "b": 25,
+        "t": "NIF"
+      },
+      {
+        "a": 55,
+        "b": 73,
+        "t": "NIN"
+      }
+    ],
+    "intent": "transfer",
+    "amount": "30000"
+  },
+  {
+    "raw": "Dépôt de 300 DA. Adresse : 4 rue des Tests, Oran. Date de naissance : 1998-07-12.",
+    "gold": [
+      {
+        "a": 27,
+        "b": 48,
+        "t": "ADDRESS"
+      },
+      {
+        "a": 70,
+        "b": 80,
+        "t": "DOB"
+      }
+    ],
+    "intent": "deposit",
+    "amount": "300"
+  },
+  {
+    "raw": "إيداع ٢٣٠٠ دج. العنوان: حي المثال، عنابة؛ تاريخ الميلاد: ١٢/١٠/١٩٩٥.",
+    "gold": [
+      {
+        "a": 24,
+        "b": 40,
+        "t": "ADDRESS"
+      },
+      {
+        "a": 57,
+        "b": 67,
+        "t": "DOB"
+      }
+    ],
+    "intent": "deposit",
+    "amount": "2300"
+  },
+  {
+    "raw": "Retrait 900 DZD. Appeler +213-661-23-45-67 ou 0661 23 45 67.",
+    "gold": [
+      {
+        "a": 25,
+        "b": 42,
+        "t": "PHONE"
+      },
+      {
+        "a": 46,
+        "b": 59,
+        "t": "PHONE"
+      }
+    ],
+    "intent": "withdrawal",
+    "amount": "900"
+  },
+  {
+    "raw": "Carte Gold : retrait de 60 DA le 21/06/2025. Agence 123.",
+    "gold": [],
+    "intent": "withdrawal",
+    "amount": "60"
+  },
+  {
+    "raw": "طلب تحويل 200 دج خلال 24 ساعة.",
+    "gold": [],
+    "intent": "transfer",
+    "amount": "200"
+  },
+  {
+    "raw": "Dépôt 650 DA par Nora Touati. Courriel nora@example.test.",
+    "gold": [
+      {
+        "a": 17,
+        "b": 28,
+        "t": "PERSON"
+      },
+      {
+        "a": 39,
+        "b": 56,
+        "t": "EMAIL"
+      }
+    ],
+    "intent": "deposit",
+    "amount": "650"
+  },
+  {
+    "raw": "Compte n° 9876 5432 10. CCP: 00123456 78. Retrait 3300 DZD.",
+    "gold": [
+      {
+        "a": 10,
+        "b": 22,
+        "t": "ACCOUNT"
+      },
+      {
+        "a": 29,
+        "b": 40,
+        "t": "CCP"
+      }
+    ],
+    "intent": "withdrawal",
+    "amount": "3300"
+  },
+  {
+    "raw": "RIB 22200123456789012345. Virement de 42 DZD. Carte 4111111111111112.",
+    "gold": [
+      {
+        "a": 4,
+        "b": 24,
+        "t": "RIB"
+      },
+      {
+        "a": 52,
+        "b": 68,
+        "t": "CARD"
+      }
+    ],
+    "intent": "transfer",
+    "amount": "42"
+  },
+  {
+    "raw": "إيداع 900 دج. المستفيد علي قادري. الرقم الجبائي 123456789123456.",
+    "gold": [
+      {
+        "a": 23,
+        "b": 32,
+        "t": "PERSON"
+      },
+      {
+        "a": 48,
+        "b": 63,
+        "t": "NIF"
+      }
+    ],
+    "intent": "deposit",
+    "amount": "900"
+  },
+  {
+    "raw": "Référence interne 123456789012. Virement 600 DZD sous 24 h.",
+    "gold": [],
+    "intent": "transfer",
+    "amount": "600"
+  },
+  {
+    "raw": "سحب ٧٥٠ دج. اتصل بـ فريد زروال على ٠٧٧٠-١٢-٣٤-٥٦.",
+    "gold": [
+      {
+        "a": 20,
+        "b": 30,
+        "t": "PERSON"
+      },
+      {
+        "a": 35,
+        "b": 48,
+        "t": "PHONE"
+      }
+    ],
+    "intent": "withdrawal",
+    "amount": "750"
+  },
+  {
+    "raw": "Mme Amel Kaci demande un dépôt de 720 DA. Née le 03.06.1988.",
+    "gold": [
+      {
+        "a": 4,
+        "b": 13,
+        "t": "PERSON"
+      },
+      {
+        "a": 49,
+        "b": 59,
+        "t": "DOB"
+      }
+    ],
+    "intent": "deposit",
+    "amount": "720"
+  }
+]
