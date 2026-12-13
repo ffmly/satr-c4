@@ -9,14 +9,15 @@ digest=base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
 app=source('ui').rstrip().replace('VAULTCSS',source('vault.css')).replace('VAULT',source('vault.html')).replace('SCRIPT_HASH',digest)+script+'</script></html>'
 for f in ['index.html','Satr.html']: (Path('public')/f).write_text(app)
 Path('verify.js').write_text(source('engine.js data.js checks.js'))
-with ZipFile('public/Satr-C4.zip','w',ZIP_DEFLATED) as z:
- for f in ['public/Satr.html','public/pitch.html','public/Satr-Pitch.pdf','public/sample.docx','README.md','verify.js','fixtures.json']:z.write(f,Path(f).name)
-p=Path('public/download.html')
-p.write_text(re.sub(r'atob\("[^"]+"\)','atob("'+base64.b64encode(Path('public/Satr-C4.zip').read_bytes()).decode()+'")',p.read_text()))
 # Each page pins its own script. The server also limits every page to known scripts.
 import json
 hashes=[digest]
 for name in ['pitch','download']:
+ if name=='download':
+  with ZipFile('public/Satr-C4.zip','w',ZIP_DEFLATED) as z:
+   for f in ['public/Satr.html','public/pitch.html','public/Satr-Pitch.pdf','public/sample.docx','README.md','verify.js','fixtures.json']:z.write(f,Path(f).name)
+  p=Path('public/download.html')
+  p.write_text(re.sub(r'atob\("[^"]+"\)','atob("'+base64.b64encode(Path('public/Satr-C4.zip').read_bytes()).decode()+'")',p.read_text()))
  p=Path('public/'+name+'.html')
  html=p.read_text()
  js=html.split('<script>')[1].split('</script>')[0]
@@ -27,5 +28,5 @@ path=Path('vercel.json')
 conf=json.loads(path.read_text())
 for h in conf['headers'][0]['headers']:
  if h['key']=='Content-Security-Policy':
-  h['value']="default-src 'none'; script-src "+' '.join("'sha256-"+v+"'" for v in hashes)+"; style-src 'unsafe-inline'; img-src data:; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'"
+  h['value']="default-src 'none'; script-src "+' '.join("'sha256-"+v+"'" for v in hashes)+"; style-src 'unsafe-inline'; img-src data:; media-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'"
 path.write_text(json.dumps(conf,indent=2)+'\n')

@@ -1,9 +1,9 @@
 # Satr | BankTech C4
 ## Version 2.0 • Secure handoff and pitch
 
-[Animated presentation](https://satr-c4-ffmly.vercel.app/pitch.html) · [PDF backup](https://satr-c4-ffmly.vercel.app/Satr-Pitch.pdf) · [ISO/IEC 25010:2023 product quality model](https://www.iso.org/standard/78176.html)
+[MP4 video](https://satr-c4-ffmly.vercel.app/Satr.mp4) · [Animated presentation](https://satr-c4-ffmly.vercel.app/pitch.html) · [PDF backup](https://satr-c4-ffmly.vercel.app/Satr-Pitch.pdf) · [ISO/IEC 25010:2023 product quality model](https://www.iso.org/standard/78176.html)
 
-Open pitch.html locally after extracting the ZIP. Use arrows, swipe or Play. F toggles full screen. N shows speaker notes on the same screen so turn notes off before projecting. The deck includes an illustrative ciphertext animation. The Security tab executes real cryptographic checks.
+Open pitch.html locally after extracting the ZIP. Slides advance automatically unless reduced motion is enabled. Use Play to opt into motion, Pause to freeze the scene, or Replay slide to repeat it. Arrows and swipes switch to manual navigation. F toggles full screen. N shows speaker notes on the same screen so turn notes off before projecting. The deck includes an illustrative ciphertext animation. The Security tab executes real cryptographic checks.
 
 ### Demo for two speakers
 

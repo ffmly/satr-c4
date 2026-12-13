@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-I5AXYbIq1aGy96oDrPXVnmlkiYLZJWiHdHwUV4IexMQ='; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name=viewport content="width=device-width,initial-scale=1"><title>Satr • BankTech C4</title>
+<!doctype html><html lang="en"><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Tjcz4sCzBudxelxTprW9ByMATck364bC2MsdFxwdY5Q='; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name=viewport content="width=device-width,initial-scale=1"><title>Satr • BankTech C4</title>
 <style>
 *{box-sizing:border-box}body{background:#061b1d;color:#effdf5;font-family:Arial,sans-serif;margin:0;display:grid;place-items:center;height:100dvh;overflow:hidden}
 main{width:min(100vw,177.77dvh);aspect-ratio:16/9;container-type:inline-size;position:relative;overflow:hidden;background:#103337}
@@ -39,7 +39,34 @@ aside{display:none}#notes{position:absolute;z-index:6;bottom:7cqw;left:5cqw;widt
 .active .token{animation:maskIn 1.3s .3s both}.active .paperletter mark{animation:alertIn 1.2s .25s both}
 @keyframes maskIn{from{color:transparent;background:#0d3737}to{color:#075b4c;background:#bcf8d1}}
 @keyframes alertIn{from{background:transparent}to{background:#ffd0bc}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+body.still *,body.still *:before,body.still *:after{animation:none!important;transition:none!important}
+body.paused section,body.paused section *,body.paused section *:before,body.paused section *:after{animation-play-state:paused!important}
+.active h2,.active h1{animation:headline 1s ease-out both}
+@keyframes headline{from{opacity:0;transform:translateX(-3cqw)}}
+.active .step{animation-duration:1s;animation-delay:calc(.55s + .52s * var(--i))}
+.active .paperletter{animation:letter 1.45s ease-out both}
+@keyframes letter{from{opacity:0;transform:translate(7cqw,3cqw) rotate(6deg)}}
+.active .track div{animation-duration:2.4s}
+.active .block{position:relative;overflow:hidden}
+.active .block:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 24%,#89febd55,transparent 70%);animation:scan 4.5s linear infinite}
+.active .block:nth-child(3):after{animation-delay:1.5s}
+.active .block:nth-child(5):after{animation-delay:3s}
+@keyframes scan{0%{transform:translateX(-110%)}33%,100%{transform:translateX(110%)}}
+.active .link{animation:flow 1.5s ease-in-out infinite alternate}
+@keyframes flow{from{opacity:.15;transform:translateX(-.6cqw)}to{opacity:1;transform:translateX(.6cqw)}}
+.active .kicker:before{content:"";display:inline-block;vertical-align:middle;width:2.6cqw;height:.18cqw;background:currentColor;margin-right:.9cqw;animation:grow 1.3s both;transform-origin:left}
+.active .big{animation-duration:1.6s}
+.active .token,.active .paperletter mark{animation-delay:1.6s;animation-duration:1.6s}
+.active .paperletter .token:last-of-type{animation-delay:2.8s}
+.active img{animation:rise 1.3s .5s both}
+#auto{padding:.65cqw 1.25cqw;border-radius:2cqw;background:#b5f8cb;color:#103337;font-weight:bold}
+.light #auto{background:#103337;color:#d0ffde}
+#elapsed{position:absolute;bottom:0;left:0;height:.55cqw;background:#35d695;transform-origin:left;width:100%;transform:scaleX(0)}
+#progress{bottom:.65cqw;height:.12cqw;background:#7a9e97}
+#timer{font-variant-numeric:tabular-nums;min-width:3cqw}
+@media print{#elapsed{display:none}}
+
 @media print{@page{size:16in 9in;margin:0}body{display:block;overflow:visible}main{width:100%;height:auto;overflow:visible}section,section.active{display:flex;position:relative;height:56.25cqw;break-after:page;print-color-adjust:exact}header,footer,#notes,#progress{display:none!important}*{animation:none!important}}
 </style>
 <main>
@@ -122,7 +149,7 @@ aside{display:none}#notes{position:absolute;z-index:6;bottom:7cqw;left:5cqw;widt
 <aside>Keep the pilot synthetic until security and privacy reviewers approve a data handling plan. The current app supports plain text and basic Word bodies. It cannot read scans or complex PDF layouts. We need external testing before use with customers.</aside></section>
 <section><div class=split><div><div class=kicker>Try the fictional transfer</div><h2>Keep the amount.<br><em>Protect the name.</em></h2><p>Open Satr, compare the two masking modes and try verifying an encrypted file.</p><p><a href="https://satr-c4-ffmly.vercel.app/" target=_blank rel=noopener>satr-c4-ffmly.vercel.app ↗</a></p><small>Source and tests · github.com/ffmly/satr-c4</small></div><div id=qr><svg viewBox="0 0 41 41" shape-rendering="crispEdges"><path d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM24 5h1v1h-1zM25 5h1v1h-1zM26 5h1v1h-1zM27 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM14 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM21 6h1v1h-1zM27 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM21 7h1v1h-1zM25 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM33 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM23 8h1v1h-1zM26 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM24 9h1v1h-1zM27 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM33 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM28 11h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM22 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM29 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM35 13h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM32 14h1v1h-1zM34 14h1v1h-1zM35 14h1v1h-1zM36 14h1v1h-1zM4 15h1v1h-1zM6 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM27 15h1v1h-1zM30 15h1v1h-1zM32 15h1v1h-1zM33 15h1v1h-1zM4 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM19 16h1v1h-1zM23 16h1v1h-1zM30 16h1v1h-1zM32 16h1v1h-1zM33 16h1v1h-1zM35 16h1v1h-1zM5 17h1v1h-1zM6 17h1v1h-1zM8 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM34 17h1v1h-1zM35 17h1v1h-1zM36 17h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM24 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM33 18h1v1h-1zM35 18h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM30 19h1v1h-1zM32 19h1v1h-1zM34 19h1v1h-1zM35 19h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM21 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM30 20h1v1h-1zM32 20h1v1h-1zM34 20h1v1h-1zM35 20h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM9 21h1v1h-1zM13 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM20 21h1v1h-1zM25 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM31 21h1v1h-1zM33 21h1v1h-1zM35 21h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM10 22h1v1h-1zM13 22h1v1h-1zM18 22h1v1h-1zM22 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM34 22h1v1h-1zM36 22h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM11 23h1v1h-1zM15 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM30 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM5 25h1v1h-1zM7 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM31 25h1v1h-1zM33 25h1v1h-1zM35 25h1v1h-1zM36 25h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM33 26h1v1h-1zM34 26h1v1h-1zM36 26h1v1h-1zM5 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM9 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM31 27h1v1h-1zM36 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM10 28h1v1h-1zM14 28h1v1h-1zM15 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM33 28h1v1h-1zM34 28h1v1h-1zM36 28h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM15 29h1v1h-1zM18 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM26 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM33 29h1v1h-1zM35 29h1v1h-1zM36 29h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM13 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM25 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM33 30h1v1h-1zM34 30h1v1h-1zM35 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM13 31h1v1h-1zM17 31h1v1h-1zM18 31h1v1h-1zM24 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM35 31h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM16 32h1v1h-1zM17 32h1v1h-1zM20 32h1v1h-1zM23 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM33 32h1v1h-1zM35 32h1v1h-1zM36 32h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM7 33h1v1h-1zM8 33h1v1h-1zM10 33h1v1h-1zM12 33h1v1h-1zM16 33h1v1h-1zM17 33h1v1h-1zM19 33h1v1h-1zM23 33h1v1h-1zM24 33h1v1h-1zM25 33h1v1h-1zM27 33h1v1h-1zM30 33h1v1h-1zM32 33h1v1h-1zM33 33h1v1h-1zM34 33h1v1h-1zM35 33h1v1h-1zM4 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM13 34h1v1h-1zM14 34h1v1h-1zM15 34h1v1h-1zM16 34h1v1h-1zM17 34h1v1h-1zM18 34h1v1h-1zM21 34h1v1h-1zM22 34h1v1h-1zM25 34h1v1h-1zM28 34h1v1h-1zM32 34h1v1h-1zM36 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM14 35h1v1h-1zM15 35h1v1h-1zM16 35h1v1h-1zM17 35h1v1h-1zM19 35h1v1h-1zM20 35h1v1h-1zM21 35h1v1h-1zM25 35h1v1h-1zM26 35h1v1h-1zM34 35h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM9 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM14 36h1v1h-1zM15 36h1v1h-1zM17 36h1v1h-1zM18 36h1v1h-1zM20 36h1v1h-1zM25 36h1v1h-1zM27 36h1v1h-1zM28 36h1v1h-1zM29 36h1v1h-1zM32 36h1v1h-1zM33 36h1v1h-1zM34 36h1v1h-1zM35 36h1v1h-1z"/></svg></div></div>
 <aside>Invite the judges to scan the code and use the provided fictional example. End with the request for an independent synthetic evaluation and feedback on the review workflow. Take questions.</aside></section>
-<footer><span id=num></span><div id=tools><button id=notesButton>Notes</button><button id=auto>Play</button><button id=full>Full screen</button><button class=arrow aria-label=Previous id=prev>←</button><button class=arrow aria-label=Next id=next>→</button></div></footer><div id=notes hidden></div><div id=progress></div></main>
+<footer><span id=num></span><div id=tools><button id=notesButton>Notes</button><button id=replay>↻ Replay slide</button><button id=auto>▶ Play</button><span id=timer></span><button id=full>Full screen</button><button class=arrow aria-label=Previous id=prev>←</button><button class=arrow aria-label=Next id=next>→</button></div></footer><div id=notes hidden></div><div id=progress></div><div id=elapsed></div></main>
 <script>
 const $=id=>document.getElementById(id),slides=[...document.querySelectorAll('section')]
 const ring=document.querySelector('.orbit')
@@ -131,7 +158,27 @@ for(let i=0;i<18;i++){
 }
 ring.append(document.querySelector('header svg').cloneNode(true))
 slides.forEach(s=>s.querySelectorAll('.step').forEach((n,i)=>n.style.setProperty('--i',i)))
-let index=0,timer=null
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+document.body.classList.toggle('still',reduced)
+const durations=[7,10,11,10,12,12,11,12,10,12,12,11,12,11,10]
+let index=0,timer=null,elapsed=0,last=0
+function paint(){
+ $('elapsed').style.transform='scaleX('+Math.min(1,elapsed/(durations[index]*1000))+')'
+ $('timer').textContent=timer?Math.ceil(durations[index]-elapsed/1000)+'s':''
+}
+function tick(time){
+ if(!timer)return
+ if(!document.hidden)elapsed+=Math.max(0,time-last)
+ last=time
+ if(elapsed>=durations[index]*1000){
+  if(index===slides.length-1){pause();return}
+  show(index+1)
+ }
+ paint()
+ timer=requestAnimationFrame(tick)
+}
+document.addEventListener('visibilitychange',()=>{last=performance.now()})
+
 function show(n){
  index=Math.max(0,Math.min(slides.length-1,n))
  slides.forEach((s,i)=>s.classList.toggle('active',index===i))
@@ -140,27 +187,53 @@ function show(n){
  $('progress').style.width=(index+1)*100/slides.length+'%'
  $('notes').textContent=slides[index].querySelector('aside').textContent
  $('prev').disabled=index===0;$('next').disabled=index===slides.length-1
- if(timer&&index===slides.length-1)pause()
+ elapsed=0;last=performance.now();paint()
 }
-function pause(){clearInterval(timer);timer=null;$('auto').textContent='Play'}
-$('auto').onclick=()=>{if(timer)return pause();if(index===slides.length-1)show(0);$('auto').textContent='Pause';timer=setInterval(()=>show(index+1),14000)}
+function pause(){
+ cancelAnimationFrame(timer);timer=null;document.body.classList.add('paused')
+ $('auto').textContent='▶ Play';paint()
+}
+function play(){
+ document.body.classList.remove('paused','still')
+ last=performance.now();$('auto').textContent='Ⅱ Pause'
+ timer=requestAnimationFrame(tick)
+}
+function replay(){
+ slides[index].classList.remove('active')
+ void slides[index].offsetWidth
+ show(index)
+ if(!timer)play()
+}
+$('replay').onclick=replay
+$('auto').onclick=()=>{
+ if(timer)return pause()
+ if(index===slides.length-1&&elapsed>=durations[index]*1000)show(0)
+ play()
+}
+function manual(n){
+ if(timer)pause()
+ document.body.classList.remove('paused')
+ show(n)
+}
 $('notesButton').onclick=()=>{$('notes').hidden=!$('notes').hidden}
-$('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1)
+$('prev').onclick=()=>manual(index-1);$('next').onclick=()=>manual(index+1)
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('full').textContent='Use F11'}}
 document.onkeydown=e=>{
  const key=e.key.toLowerCase()
- if(['arrowright',' ','pagedown'].includes(key)){e.preventDefault();show(index+1)}
- if(['arrowleft','pageup'].includes(key))show(index-1)
+ if(['arrowright',' ','pagedown'].includes(key)){e.preventDefault();manual(index+1)}
+ if(['arrowleft','pageup'].includes(key))manual(index-1)
  if(key==='n')$('notesButton').click()
  if(key==='f')$('full').click()
- if(key==='home')show(0)
- if(key==='end')show(slides.length-1)
+ if(key==='home')manual(0)
+ if(key==='end')manual(slides.length-1)
  if(key==='escape'){$('notes').hidden=true;pause()}
 }
 let start=0
 document.ontouchstart=e=>start=e.touches[0].clientX
-document.ontouchend=e=>{const d=start-e.changedTouches[0].clientX;if(Math.abs(d)>60)show(index+Math.sign(d))}
+document.ontouchend=e=>{const d=start-e.changedTouches[0].clientX;if(Math.abs(d)>60)manual(index+Math.sign(d))}
 const cipher=()=>{$('cipher').textContent=Array.from(crypto.getRandomValues(new Uint8Array(64)),x=>x.toString(16).padStart(2,'0')).join('')}
-cipher();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(index===9)cipher()},550)
+cipher();setInterval(()=>{if(index===9&&!document.body.matches('.paused,.still'))cipher()},550)
 show(0)
+if(!reduced)play()
+else $('auto').textContent='▶ Play animations'
 </script></html>
