@@ -23,7 +23,7 @@ for(let i=0;i<84;i++){
 }
 for(let epoch=0;epoch<32;epoch++)for(let [f,y] of train){let d=.09*(y-prob(f));for(let k of f)weights[k]=(weights[k]||0)*.99995+d}
 function luhn(s){return [...s].reverse().reduce((v,c,i)=>v+(i%2?+c*2-(c>4?9:0):+c),0)%10===0}
-function scan(raw,mode='balanced',manual=[]){
+function scan(raw,mode='balanced',manual=[],kept=new Set()){
  let s=digits(raw),hits=[],add=(a,b,t,why)=>{if(!hits.some(h=>a<h.b&&b>h.a))hits.push({a,b,t,why})}
  for(let h of manual)add(h.a,h.b,'MANUAL','Selected by reviewer')
  function rule(re,t,why='Pattern',group=0){for(let m of s.matchAll(re)){let v=m[group].trim(),a=m.index+m[0].lastIndexOf(v);add(a,a+v.length,t,why)}}
@@ -51,6 +51,7 @@ function scan(raw,mode='balanced',manual=[]){
  }
  }
  if(mode==='strict')rule(/\d+(?:[., /-]\d+)*/g,'NUMBER','All numbers')
+ hits=hits.filter(h=>!kept.has(h.a+':'+h.b))
  let ids=new Map(),counts={},out='',pos=0
  for(let h of hits.sort((a,b)=>a.a-b.a)){
  let v=s.slice(h.a,h.b).toLowerCase().replace(/\s+/g,' ')
@@ -153,3 +154,7 @@ for(let [,s] of samples){
 assert.equal(scan('0550123456 +213 550 12 34 56').unique,1)
 assert.equal(scan('[PHONE_1] 0550123456').out,'[PHONE_1] [PHONE_2]')
 if(process.argv.includes('--fixtures'))require('node:fs').writeFileSync('fixtures.json',JSON.stringify(test.map(([s,intent,amount])=>({...parse(s),intent,amount})),null,2))
+const exampleText='Contact test@example.test'
+assert.equal(scan(exampleText,'balanced',[],new Set(['8:25'])).out,exampleText)
+assert.equal(scan(exampleText).out,'Contact [EMAIL_1]')
+assert.equal(scan('Example','balanced',[{a:0,b:7}]).out,'[MANUAL_1]')

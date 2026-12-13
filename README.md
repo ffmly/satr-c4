@@ -1,4 +1,19 @@
 # Satr | BankTech C4
+## Version 1.1
+
+[Live workspace](https://satr-c4-ffmly.vercel.app/) · [Download the complete offline demo](https://satr-c4-ffmly.vercel.app/Satr-C4.zip)
+
+1. Choose **Paste or upload**. Load the included synthetic sample.docx or paste a fictional message. Check the extracted text before processing.
+2. Click a highlight to inspect its detection reason. **Keep visible** exposes only that occurrence. Undo or reset corrections to restore masks. Changing methods clears visibility exceptions. Editing the text clears all corrections.
+3. Check the operation and first DZD amount in the comparison below the panels. This is a deterministic keyword and currency check, not a full language model or an assurance of privacy. Try Strict to see the loss of the amount.
+4. Export plain text or download a separate JSON review report. The report includes counts, method and comparison outcomes. It omits values, filename, offsets, tokens and document text.
+
+Word support requires a current browser with raw DEFLATE support. DOCX import is limited to simple UTF-8 main body content, up to 5 MB compressed file size, 2 MB document XML and 12,000 text characters. Paragraphs and table cells are flattened. Comments, headers, footers, images, embedded objects and formatting are not exported. Complex layouts and tracked revisions may be incomplete. No PDF or OCR support. Inspect results and use fictional inputs only.
+
+### Developer workflow
+
+Edit files in src/ and run `python3 build.py` followed by `node verify.js`. The build refreshes the standalone HTML, verification script, ZIP and download page. Commit the public directory with your changes. For browser smoke tests, install Python Playwright and Chromium, then run `python3 smoke.py`. Set CHROMIUM to the executable path if needed.
+
 
 For a GitHub checkout, the web app and offline ZIP are in `public/`. Serve that directory locally or deploy as a static site. Run tests from the repository root.
 
